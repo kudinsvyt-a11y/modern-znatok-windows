@@ -320,7 +320,9 @@ section { scroll-margin-top: 65px; }
 .knowledge-notes details { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .knowledge-notes summary, .corpus-snapshot summary { cursor: pointer; font-weight: 650; }
 .knowledge-notes details :is(ol,p), .corpus-snapshot details p { margin-top: 10px; max-width: 91ch; }
-.knowledge-notes ol { padding-left: 1.5em; }
+.knowledge-notes :is(ol, ul) { padding-left: 1.5em; }
+.knowledge-notes .archive-paths { margin-top: 10px; max-width: 91ch; }
+.archive-paths code { font: .92em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 .knowledge-notes li + li { margin-top: 6px; }
 .knowledge-notes a { color: var(--modern-lime); }
 .corpus-snapshot dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
