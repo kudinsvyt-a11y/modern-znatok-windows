@@ -527,7 +527,7 @@
       <div class="hero-content">
         <div class="kicker">AI for Business Cup ’26 · Ренессанс страхование</div>
         <h1>Слой <span class="accent">знаний</span></h1>
-        <p>Один каталог правил для двух служб. Оператор находит ответ во время звонка, а специалист по убыткам проверяет документы по правилам на дату ДТП.</p>
+        <p>Один слой знаний для двух служб. По дате ДТП и роли сотрудника Знаток находит редакцию регламента, по словам клиента - выдержки для ответа.</p>
         <a class="modern-button modern--launch" href="#ask-form">Попробовать помощника ↗</a>
       </div>
       <img class="archive-art" src="assets/archive.jpg" alt="Иллюстрация цифрового архива из презентации «Модерн»">
@@ -540,13 +540,13 @@
   <div class="container">
     <div class="section-header reveal">
       <h2>Проблема: ответ может быть быстрым — и всё равно неверным</h2>
-      <p>Материалы распределены между базой, хранилищем регламентов, файловыми папками и перепиской. Версии и ссылки обновляются одновремено.</p>
+      <p>Материалы распределены между базой, хранилищем регламентов, файловыми папками и перепиской. Ссылка в скрипте может вести к прошлой редакции даже после публикации новой.</p>
     </div>
     <div class="card-grid">
       <div class="card reveal">
         <div class="card-tag">Контакт-центр</div>
         <h4>Оператор отвечает по старой инструкции</h4>
-        <p>Клиент перезванивает, специалист разбирал случай вручную. Обнаружены утверждённый регламент, старый скрипт и письмо о временном порядке в разных местах без связи.</p>
+        <p>Оператор открывает знакомый скрипт. Ссылка в нём ведёт к прежней редакции регламента, и клиенту приходится звонить повторно.</p>
         <p><b>Последствия:</b> повторный звонок, перевод, жалоба, лишнее время на линии.</p>
       </div>
       <div class="card reveal">
@@ -573,40 +573,22 @@
 <section id="solution">
   <div class="container">
     <div class="section-header reveal">
-      <h2>Решение: общий слой проверенных знаний</h2>
-      <p>Перед тем как помощник ответит, слой проверяет права, продукт, дату события и этап дела — и выбирает утверждённый пункт нужной редакции.</p>
+      <h2>Как Знаток находит основание для ответа</h2>
+      <p>В предыдущей сборке агент сам искал пункты в каталоге. Теперь отдельный сервис знаний выбирает регламент в PostgreSQL и ищет выдержки по тексту вопроса. Знаток получает результат через API.</p>
     </div>
     <div class="card-grid">
-      <div class="card reveal">
-        <div class="card-tag">Авторитетность</div>
-        <h4>Отличает статусы документов</h4>
-        <p>Утверждённый регламент, скрипт, письмо, проект, архив, пример дела и черновик — разные статусы с разными правами на использование.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-tag">Временная применимость</div>
-        <h4>Правило по дате события</h4>
-        <p>Редакция выбирается по дате страхового события, а не по дате запроса или публикации каталога. Интервалы [начало, конец).</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-tag">Предметная применимость</div>
-        <h4>Продукт, процесс, событие, этап</h4>
-        <p>Учитывается конкретный продукт, вид события и стадия дела. У разных пунктов одного документа могут быть разные этапы.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-tag">Минимальные права</div>
-        <h4>ACL-фильтр перед контекстом ИИ</h4>
-        <p>Недоступный материал не попадает ни в контекст модели, ни в ответ, ни в список ссылок. Оператор CC не видит УР-57.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-tag">Прослеживаемость</div>
-        <h4>Журнал каждого ответа</h4>
-        <p>Сохраняется выпуск, коды, ID пунктов, причина выбора и фактическое потребление ресурсов.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-tag">Безопасный отказ</div>
-        <h4>Уточнить или передать человеку</h4>
-        <p>Если основания нет — система не генерирует уверенное утверждение. Решение о выплате принимает человек.</p>
-      </div>
+      <article class="card reveal"><div class="card-tag">Обстоятельства</div>
+        <h4>Когда и что произошло?</h4><p>Сотрудник указывает роль, продукт, дату и вид события, этап дела. Если сведений для выбора правила не хватает, Знаток просит их уточнить.</p></article>
+      <article class="card reveal"><div class="card-tag">Основание</div>
+        <h4>Какая редакция действует?</h4><p>Сервис выбирает утверждённый регламент по меткам дела и правам роли. Дату ДТП сверяет с периодом действия. У подходящей редакции берёт пункты для текущего этапа.</p></article>
+      <article class="card reveal"><div class="card-tag">Выдержки</div>
+        <h4>Где об этом написано?</h4><p>Поиск по словам и смыслу подбирает фрагменты с учётом роли и продукта. Дату события и этап проверяет отдельный запрос выбора регламента.</p></article>
+      <article class="card reveal"><div class="card-tag">Реплика</div>
+        <h4>Что сказать клиенту?</h4><p>Знаток собирает текст ответа и ссылки. При доступной локальной модели Ollama она помогает сформулировать реплику. Решение по делу принимает сотрудник.</p></article>
+      <article class="card reveal"><div class="card-tag">Разногласие</div>
+        <h4>Как поступить при конфликте?</h4><p>Когда подходят два регламента или не подходит ни один, сервис предлагает передачу человеку. Агент затем может найти выдержки и вернуть ответ. На пилоте эксперт отдельно проверит такие случаи.</p></article>
+      <article class="card reveal"><div class="card-tag">Проверка сотрудником</div>
+        <h4>Как проверить подсказку?</h4><p>В ответе по регламенту сотрудник видит код, редакцию и пункт. При выдаче поисковой выдержки следует сверить её с действующим правилом и уточнить пробелы.</p></article>
     </div>
   </div>
 </section>
@@ -616,87 +598,97 @@
   <div class="container">
     <div class="section-header reveal">
       <h2>Архитектура слоя знаний</h2>
-      <p>Из общего каталога каждый сотрудник получает правило для своего случая. Шлюз проверяет права до того, как материал попадёт к помощнику.</p>
+      <p>Вопрос поступает в API Знатока. Сервис знаний отвечает за выбор правила и поиск по текстам. Выберите узел, чтобы увидеть его входные данные, результат и пример.</p>
     </div>
     <div class="machine"><div class="machine-board">
 <svg viewBox="0 0 640 554" role="group" aria-labelledby="machine-name"><title id="machine-name">Устройство слоя знаний. Выберите компонент схемы</title>
 <defs><pattern id="machine-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#c4b8ce"/></pattern></defs>
 <rect width="640" height="554" fill="url(#machine-grid)"/>
 <g class="machine-wire"><path d="M312 90V310 M312 310V338L186 390 M312 338L432 394 M186 406L312 462L432 409 M312 462V509"/></g>
-<g class="machine-node" data-part="registry" role="button" aria-controls="machine-detail" aria-pressed="true" aria-label="Реестр. Источники и редакции" tabindex="0"><path class="leader" d="M190 79 L222 90"/><g class="assembly"><polygon points="203.0,101.0 368.2,150.9 368.2,159.9 203.0,110.0" fill="#a390d2"/><polygon points="368.2,150.9 421.0,113.0 421.0,122.0 368.2,159.9" fill="#7c65a5"/><polygon points="203.0,101.0 368.2,150.9 421.0,113.0 255.8,63.1" fill="#c9b8ff"/><polygon points="227.5,95.0 344.6,130.4 344.6,132.4 227.5,97.0" fill="#b3a5cc"/><polygon points="344.6,130.4 384.2,102.0 384.2,104.0 344.6,132.4" fill="#9887b3"/><polygon points="227.5,95.0 344.6,130.4 384.2,102.0 267.1,66.7" fill="#fbf8ff"/><path d="M252.5,92.8 L323.5,114.3" fill="none"/><path d="M259.7,87.6 L324.0,107.1" fill="none"/><path d="M266.9,82.5 L324.5,99.9" fill="none"/><polygon points="229.4,90.6 346.6,126.0 346.6,128.0 229.4,92.6" fill="#b3a5cc"/><polygon points="346.6,126.0 386.2,97.6 386.2,99.6 346.6,128.0" fill="#9887b3"/><polygon points="229.4,90.6 346.6,126.0 386.2,97.6 269.0,62.2" fill="#fbf8ff"/><path d="M252.5,87.8 L323.5,109.3" fill="none"/><path d="M259.7,82.6 L324.0,102.1" fill="none"/><path d="M266.9,77.5 L324.5,94.9" fill="none"/><polygon points="231.4,86.2 348.5,121.6 348.5,123.6 231.4,88.2" fill="#b3a5cc"/><polygon points="348.5,121.6 388.1,93.2 388.1,95.2 348.5,123.6" fill="#9887b3"/><polygon points="231.4,86.2 348.5,121.6 388.1,93.2 271.0,57.8" fill="#fbf8ff"/><path d="M252.5,82.8 L323.5,104.3" fill="none"/><path d="M259.7,77.6 L324.0,97.1" fill="none"/><path d="M266.9,72.5 L324.5,89.9" fill="none"/><polygon points="233.3,81.8 350.4,117.2 350.4,119.2 233.3,83.8" fill="#b3a5cc"/><polygon points="350.4,117.2 390.0,88.8 390.0,90.8 350.4,119.2" fill="#9887b3"/><polygon points="233.3,81.8 350.4,117.2 390.0,88.8 272.9,53.4" fill="#fbf8ff"/><path d="M252.5,77.8 L323.5,99.3" fill="none"/><path d="M259.7,72.6 L324.0,92.1" fill="none"/><path d="M266.9,67.5 L324.5,84.9" fill="none"/></g><rect class="label-hit" x="14" y="53" width="176" height="52" rx="6"/><text x="20" y="74" class="machine-title">Реестр</text><text x="20" y="93" class="machine-sub">Источники и редакции</text></g><g class="machine-node" data-part="release" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Выпуск. Проверенный каталог" tabindex="0"><path class="leader" d="M447 145 L426 161"/><g class="assembly"><polygon points="203.0,172.0 368.2,221.9 368.2,230.9 203.0,181.0" fill="#a390d2"/><polygon points="368.2,221.9 421.0,184.0 421.0,193.0 368.2,230.9" fill="#7c65a5"/><polygon points="203.0,172.0 368.2,221.9 421.0,184.0 255.8,134.1" fill="#c9b8ff"/><polygon points="227.5,162.0 251.5,169.3 251.5,177.3 227.5,170.0" fill="#a296c0"/><polygon points="251.5,169.3 287.5,143.5 287.5,151.5 251.5,177.3" fill="#8c76aa"/><polygon points="227.5,162.0 251.5,169.3 287.5,143.5 263.5,136.2" fill="#ded4ff"/><polygon points="260.2,171.9 284.2,179.2 284.2,187.2 260.2,179.9" fill="#a296c0"/><polygon points="284.2,179.2 320.2,153.3 320.2,161.3 284.2,187.2" fill="#8c76aa"/><polygon points="260.2,171.9 284.2,179.2 320.2,153.3 296.2,146.1" fill="#ded4ff"/><polygon points="292.8,181.8 316.8,189.0 316.8,197.0 292.8,189.8" fill="#a296c0"/><polygon points="316.8,189.0 352.8,163.2 352.8,171.2 316.8,197.0" fill="#8c76aa"/><polygon points="292.8,181.8 316.8,189.0 352.8,163.2 328.8,156.0" fill="#ded4ff"/><polygon points="325.4,191.6 349.4,198.9 349.4,206.9 325.4,199.6" fill="#a296c0"/><polygon points="349.4,198.9 385.4,173.1 385.4,181.1 349.4,206.9" fill="#8c76aa"/><polygon points="325.4,191.6 349.4,198.9 385.4,173.1 361.4,165.8" fill="#a9fc68"/></g><rect class="label-hit" x="447" y="119" width="176" height="52" rx="6"/><text x="453" y="140" class="machine-title">Выпуск</text><text x="453" y="159" class="machine-sub">Проверенный каталог</text></g><g class="machine-node" data-part="search" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Поиск. Продукт и дата ДТП" tabindex="0"><path class="leader" d="M190 223 L220 238"/><g class="assembly"><polygon points="203.0,250.0 368.2,299.9 368.2,308.9 203.0,259.0" fill="#a390d2"/><polygon points="368.2,299.9 421.0,262.0 421.0,271.0 368.2,308.9" fill="#7c65a5"/><polygon points="203.0,250.0 368.2,299.9 421.0,262.0 255.8,212.1" fill="#ded5fa"/><path d="M225.8,253.2 L270.2,221.4" fill="none"/><path d="M249.8,260.4 L294.2,228.6" fill="none"/><path d="M273.8,267.7 L318.2,235.9" fill="none"/><path d="M297.8,274.9 L342.2,243.1" fill="none"/><path d="M321.8,282.2 L366.2,250.4" fill="none"/><path d="M345.8,289.4 L390.2,257.6" fill="none"/><path d="M223.9,247.7 L364.1,290.1" fill="none"/><path d="M235.3,239.6 L375.5,281.9" fill="none"/><path d="M246.7,231.4 L386.9,273.7" fill="none"/><path d="M258.1,223.2 L398.3,265.6" fill="none"/><polygon points="290.3,248.9 319.1,257.6 319.1,261.6 290.3,252.9" fill="#a9ce8f"/><polygon points="319.1,257.6 331.1,249.0 331.1,253.0 319.1,261.6" fill="#79a369"/><polygon points="290.3,248.9 319.1,257.6 331.1,249.0 302.3,240.3" fill="#a4ff67"/></g><rect class="label-hit" x="14" y="197" width="176" height="52" rx="6"/><text x="20" y="218" class="machine-title">Поиск</text><text x="20" y="237" class="machine-sub">Продукт и дата ДТП</text></g><g class="machine-node" data-part="gate" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Шлюз прав. Допуск до ответа" tabindex="0"><path class="leader" d="M447 298 L426 309"/><g class="assembly"><polygon points="203.0,321.0 368.2,370.9 368.2,379.9 203.0,330.0" fill="#a390d2"/><polygon points="368.2,370.9 421.0,333.0 421.0,342.0 368.2,379.9" fill="#7c65a5"/><polygon points="203.0,321.0 368.2,370.9 421.0,333.0 255.8,283.1" fill="#c9b8ff"/><polygon points="230.5,295.9 238.2,298.2 238.2,317.2 230.5,314.9" fill="#ac94d6"/><polygon points="238.2,298.2 271.8,274.1 271.8,293.1 238.2,317.2" fill="#76618b"/><polygon points="230.5,295.9 238.2,298.2 271.8,274.1 264.1,271.8" fill="#e3dbfa"/><polygon points="259.3,304.6 267.0,306.9 267.0,325.9 259.3,323.6" fill="#ac94d6"/><polygon points="267.0,306.9 300.6,282.8 300.6,301.8 267.0,325.9" fill="#76618b"/><polygon points="259.3,304.6 267.0,306.9 300.6,282.8 292.9,280.5" fill="#e3dbfa"/><polygon points="288.1,313.3 295.8,315.6 295.8,334.6 288.1,332.3" fill="#ac94d6"/><polygon points="295.8,315.6 329.4,291.5 329.4,310.5 295.8,334.6" fill="#76618b"/><polygon points="288.1,313.3 295.8,315.6 329.4,291.5 321.7,289.2" fill="#e3dbfa"/><polygon points="316.9,322.0 324.6,324.3 324.6,343.3 316.9,341.0" fill="#ac94d6"/><polygon points="324.6,324.3 358.2,300.2 358.2,319.2 324.6,343.3" fill="#76618b"/><polygon points="316.9,322.0 324.6,324.3 358.2,300.2 350.5,297.9" fill="#e3dbfa"/><polygon points="345.7,330.7 353.4,333.0 353.4,352.0 345.7,349.7" fill="#ac94d6"/><polygon points="353.4,333.0 387.0,308.9 387.0,327.9 353.4,352.0" fill="#76618b"/><polygon points="345.7,330.7 353.4,333.0 387.0,308.9 379.3,306.6" fill="#e3dbfa"/></g><rect class="label-hit" x="447" y="272" width="176" height="52" rx="6"/><text x="453" y="293" class="machine-title">Шлюз прав</text><text x="453" y="312" class="machine-sub">Допуск до ответа</text></g><g class="machine-node" data-part="operator" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Оператор. Реплика для звонка" tabindex="0"><path class="leader" d="M190 412 L176 399"/><g class="assembly"><polygon points="128.9,397.0 203.8,419.6 203.8,424.6 128.9,402.0" fill="#a28ac3"/><polygon points="203.8,419.6 229.6,401.1 229.6,406.1 203.8,424.6" fill="#7c659b"/><polygon points="128.9,397.0 203.8,419.6 229.6,401.1 154.7,378.5" fill="#c7b7ef"/><polygon points="148.4,354.9 211.8,374.0 211.8,405.0 148.4,385.9" fill="#a4ff67"/><polygon points="211.8,374.0 214.8,371.9 214.8,402.9 211.8,405.0" fill="#886bab"/><polygon points="148.4,354.9 211.8,374.0 214.8,371.9 151.4,352.7" fill="#dfd5fa"/><path d="M156.5,367.9 L190.1,378.1" fill="none"/><path d="M156.5,375.9 L181.4,383.4" fill="none"/></g><rect class="label-hit" x="14" y="386" width="176" height="52" rx="6"/><text x="20" y="407" class="machine-title">Оператор</text><text x="20" y="426" class="machine-sub">Реплика для звонка</text></g><g class="machine-node" data-part="claims" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Урегулирование. Проверка комплекта" tabindex="0"><path class="leader" d="M447 412 L441 406"/><g class="assembly"><polygon points="370.8,428.1 445.7,450.7 445.7,455.7 370.8,433.1" fill="#a28ac3"/><polygon points="445.7,450.7 471.5,432.2 471.5,437.2 445.7,455.7" fill="#7c659b"/><polygon points="370.8,428.1 445.7,450.7 471.5,432.2 396.6,409.6" fill="#c7b7ef"/><polygon points="390.4,385.9 453.7,405.1 453.7,436.1 390.4,416.9" fill="#a4ff67"/><polygon points="453.7,405.1 456.7,402.9 456.7,433.9 453.7,436.1" fill="#886bab"/><polygon points="390.4,385.9 453.7,405.1 456.7,402.9 393.4,383.8" fill="#dfd5fa"/><path d="M398.4,399.0 L432.0,409.1" fill="none"/><path d="M398.4,407.0 L423.4,414.5" fill="none"/></g><rect class="label-hit" x="447" y="386" width="176" height="52" rx="6"/><text x="453" y="407" class="machine-title">Урегулирование</text><text x="453" y="426" class="machine-sub">Проверка комплекта</text></g><g class="machine-node" data-part="audit" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Аудит. След каждого ответа" tabindex="0"><path class="leader" d="M190 500 L253 507"/><g class="assembly"><polygon points="250.9,504.9 352.7,535.7 352.7,544.7 250.9,513.9" fill="#ac9dbf"/><polygon points="352.7,535.7 375.5,519.3 375.5,528.3 352.7,544.7" fill="#9383a8"/><polygon points="250.9,504.9 352.7,535.7 375.5,519.3 273.7,488.6" fill="#ded6ee"/><path d="M265.7,505.1 L339.6,527.5" fill="none"/><path d="M269.9,502.1 L340.0,523.3" fill="none"/><path d="M274.1,499.1 L340.3,519.1" fill="none"/><path d="M278.3,496.1 L340.7,514.9" fill="none"/></g><rect class="label-hit" x="14" y="474" width="176" height="52" rx="6"/><text x="20" y="495" class="machine-title">Аудит</text><text x="20" y="514" class="machine-sub">След каждого ответа</text></g></svg></div>
+<g class="machine-node" data-part="registry" role="button" aria-controls="machine-detail" aria-pressed="true" aria-label="Реестр. Редакции в PostgreSQL" tabindex="0"><path class="leader" d="M190 79 L222 90"/><g class="assembly"><polygon points="203.0,101.0 368.2,150.9 368.2,159.9 203.0,110.0" fill="#a390d2"/><polygon points="368.2,150.9 421.0,113.0 421.0,122.0 368.2,159.9" fill="#7c65a5"/><polygon points="203.0,101.0 368.2,150.9 421.0,113.0 255.8,63.1" fill="#c9b8ff"/><polygon points="227.5,95.0 344.6,130.4 344.6,132.4 227.5,97.0" fill="#b3a5cc"/><polygon points="344.6,130.4 384.2,102.0 384.2,104.0 344.6,132.4" fill="#9887b3"/><polygon points="227.5,95.0 344.6,130.4 384.2,102.0 267.1,66.7" fill="#fbf8ff"/><path d="M252.5,92.8 L323.5,114.3" fill="none"/><path d="M259.7,87.6 L324.0,107.1" fill="none"/><path d="M266.9,82.5 L324.5,99.9" fill="none"/><polygon points="229.4,90.6 346.6,126.0 346.6,128.0 229.4,92.6" fill="#b3a5cc"/><polygon points="346.6,126.0 386.2,97.6 386.2,99.6 346.6,128.0" fill="#9887b3"/><polygon points="229.4,90.6 346.6,126.0 386.2,97.6 269.0,62.2" fill="#fbf8ff"/><path d="M252.5,87.8 L323.5,109.3" fill="none"/><path d="M259.7,82.6 L324.0,102.1" fill="none"/><path d="M266.9,77.5 L324.5,94.9" fill="none"/><polygon points="231.4,86.2 348.5,121.6 348.5,123.6 231.4,88.2" fill="#b3a5cc"/><polygon points="348.5,121.6 388.1,93.2 388.1,95.2 348.5,123.6" fill="#9887b3"/><polygon points="231.4,86.2 348.5,121.6 388.1,93.2 271.0,57.8" fill="#fbf8ff"/><path d="M252.5,82.8 L323.5,104.3" fill="none"/><path d="M259.7,77.6 L324.0,97.1" fill="none"/><path d="M266.9,72.5 L324.5,89.9" fill="none"/><polygon points="233.3,81.8 350.4,117.2 350.4,119.2 233.3,83.8" fill="#b3a5cc"/><polygon points="350.4,117.2 390.0,88.8 390.0,90.8 350.4,119.2" fill="#9887b3"/><polygon points="233.3,81.8 350.4,117.2 390.0,88.8 272.9,53.4" fill="#fbf8ff"/><path d="M252.5,77.8 L323.5,99.3" fill="none"/><path d="M259.7,72.6 L324.0,92.1" fill="none"/><path d="M266.9,67.5 L324.5,84.9" fill="none"/></g><rect class="label-hit" x="14" y="53" width="176" height="52" rx="6"/><text x="20" y="74" class="machine-title">Реестр</text><text x="20" y="93" class="machine-sub">Редакции в PostgreSQL</text></g><g class="machine-node" data-part="release" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Правило. Дата ДТП и этап дела" tabindex="0"><path class="leader" d="M447 145 L426 161"/><g class="assembly"><polygon points="203.0,172.0 368.2,221.9 368.2,230.9 203.0,181.0" fill="#a390d2"/><polygon points="368.2,221.9 421.0,184.0 421.0,193.0 368.2,230.9" fill="#7c65a5"/><polygon points="203.0,172.0 368.2,221.9 421.0,184.0 255.8,134.1" fill="#c9b8ff"/><polygon points="227.5,162.0 251.5,169.3 251.5,177.3 227.5,170.0" fill="#a296c0"/><polygon points="251.5,169.3 287.5,143.5 287.5,151.5 251.5,177.3" fill="#8c76aa"/><polygon points="227.5,162.0 251.5,169.3 287.5,143.5 263.5,136.2" fill="#ded4ff"/><polygon points="260.2,171.9 284.2,179.2 284.2,187.2 260.2,179.9" fill="#a296c0"/><polygon points="284.2,179.2 320.2,153.3 320.2,161.3 284.2,187.2" fill="#8c76aa"/><polygon points="260.2,171.9 284.2,179.2 320.2,153.3 296.2,146.1" fill="#ded4ff"/><polygon points="292.8,181.8 316.8,189.0 316.8,197.0 292.8,189.8" fill="#a296c0"/><polygon points="316.8,189.0 352.8,163.2 352.8,171.2 316.8,197.0" fill="#8c76aa"/><polygon points="292.8,181.8 316.8,189.0 352.8,163.2 328.8,156.0" fill="#ded4ff"/><polygon points="325.4,191.6 349.4,198.9 349.4,206.9 325.4,199.6" fill="#a296c0"/><polygon points="349.4,198.9 385.4,173.1 385.4,181.1 349.4,206.9" fill="#8c76aa"/><polygon points="325.4,191.6 349.4,198.9 385.4,173.1 361.4,165.8" fill="#a9fc68"/></g><rect class="label-hit" x="447" y="119" width="176" height="52" rx="6"/><text x="453" y="140" class="machine-title">Правило</text><text x="453" y="159" class="machine-sub">Дата ДТП и этап дела</text></g><g class="machine-node" data-part="search" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Поиск. По словам и смыслу" tabindex="0"><path class="leader" d="M190 223 L220 238"/><g class="assembly"><polygon points="203.0,250.0 368.2,299.9 368.2,308.9 203.0,259.0" fill="#a390d2"/><polygon points="368.2,299.9 421.0,262.0 421.0,271.0 368.2,308.9" fill="#7c65a5"/><polygon points="203.0,250.0 368.2,299.9 421.0,262.0 255.8,212.1" fill="#ded5fa"/><path d="M225.8,253.2 L270.2,221.4" fill="none"/><path d="M249.8,260.4 L294.2,228.6" fill="none"/><path d="M273.8,267.7 L318.2,235.9" fill="none"/><path d="M297.8,274.9 L342.2,243.1" fill="none"/><path d="M321.8,282.2 L366.2,250.4" fill="none"/><path d="M345.8,289.4 L390.2,257.6" fill="none"/><path d="M223.9,247.7 L364.1,290.1" fill="none"/><path d="M235.3,239.6 L375.5,281.9" fill="none"/><path d="M246.7,231.4 L386.9,273.7" fill="none"/><path d="M258.1,223.2 L398.3,265.6" fill="none"/><polygon points="290.3,248.9 319.1,257.6 319.1,261.6 290.3,252.9" fill="#a9ce8f"/><polygon points="319.1,257.6 331.1,249.0 331.1,253.0 319.1,261.6" fill="#79a369"/><polygon points="290.3,248.9 319.1,257.6 331.1,249.0 302.3,240.3" fill="#a4ff67"/></g><rect class="label-hit" x="14" y="197" width="176" height="52" rx="6"/><text x="20" y="218" class="machine-title">Поиск</text><text x="20" y="237" class="machine-sub">По словам и смыслу</text></g><g class="machine-node" data-part="gate" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Доступ. Роль и продукт" tabindex="0"><path class="leader" d="M447 298 L426 309"/><g class="assembly"><polygon points="203.0,321.0 368.2,370.9 368.2,379.9 203.0,330.0" fill="#a390d2"/><polygon points="368.2,370.9 421.0,333.0 421.0,342.0 368.2,379.9" fill="#7c65a5"/><polygon points="203.0,321.0 368.2,370.9 421.0,333.0 255.8,283.1" fill="#c9b8ff"/><polygon points="230.5,295.9 238.2,298.2 238.2,317.2 230.5,314.9" fill="#ac94d6"/><polygon points="238.2,298.2 271.8,274.1 271.8,293.1 238.2,317.2" fill="#76618b"/><polygon points="230.5,295.9 238.2,298.2 271.8,274.1 264.1,271.8" fill="#e3dbfa"/><polygon points="259.3,304.6 267.0,306.9 267.0,325.9 259.3,323.6" fill="#ac94d6"/><polygon points="267.0,306.9 300.6,282.8 300.6,301.8 267.0,325.9" fill="#76618b"/><polygon points="259.3,304.6 267.0,306.9 300.6,282.8 292.9,280.5" fill="#e3dbfa"/><polygon points="288.1,313.3 295.8,315.6 295.8,334.6 288.1,332.3" fill="#ac94d6"/><polygon points="295.8,315.6 329.4,291.5 329.4,310.5 295.8,334.6" fill="#76618b"/><polygon points="288.1,313.3 295.8,315.6 329.4,291.5 321.7,289.2" fill="#e3dbfa"/><polygon points="316.9,322.0 324.6,324.3 324.6,343.3 316.9,341.0" fill="#ac94d6"/><polygon points="324.6,324.3 358.2,300.2 358.2,319.2 324.6,343.3" fill="#76618b"/><polygon points="316.9,322.0 324.6,324.3 358.2,300.2 350.5,297.9" fill="#e3dbfa"/><polygon points="345.7,330.7 353.4,333.0 353.4,352.0 345.7,349.7" fill="#ac94d6"/><polygon points="353.4,333.0 387.0,308.9 387.0,327.9 353.4,352.0" fill="#76618b"/><polygon points="345.7,330.7 353.4,333.0 387.0,308.9 379.3,306.6" fill="#e3dbfa"/></g><rect class="label-hit" x="447" y="272" width="176" height="52" rx="6"/><text x="453" y="293" class="machine-title">Доступ</text><text x="453" y="312" class="machine-sub">Роль и продукт</text></g><g class="machine-node" data-part="operator" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Оператор. Вопрос из звонка" tabindex="0"><path class="leader" d="M190 412 L176 399"/><g class="assembly"><polygon points="128.9,397.0 203.8,419.6 203.8,424.6 128.9,402.0" fill="#a28ac3"/><polygon points="203.8,419.6 229.6,401.1 229.6,406.1 203.8,424.6" fill="#7c659b"/><polygon points="128.9,397.0 203.8,419.6 229.6,401.1 154.7,378.5" fill="#c7b7ef"/><polygon points="148.4,354.9 211.8,374.0 211.8,405.0 148.4,385.9" fill="#a4ff67"/><polygon points="211.8,374.0 214.8,371.9 214.8,402.9 211.8,405.0" fill="#886bab"/><polygon points="148.4,354.9 211.8,374.0 214.8,371.9 151.4,352.7" fill="#dfd5fa"/><path d="M156.5,367.9 L190.1,378.1" fill="none"/><path d="M156.5,375.9 L181.4,383.4" fill="none"/></g><rect class="label-hit" x="14" y="386" width="176" height="52" rx="6"/><text x="20" y="407" class="machine-title">Оператор</text><text x="20" y="426" class="machine-sub">Вопрос из звонка</text></g><g class="machine-node" data-part="claims" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Специалист. Роль в Знатоке" tabindex="0"><path class="leader" d="M447 412 L441 406"/><g class="assembly"><polygon points="370.8,428.1 445.7,450.7 445.7,455.7 370.8,433.1" fill="#a28ac3"/><polygon points="445.7,450.7 471.5,432.2 471.5,437.2 445.7,455.7" fill="#7c659b"/><polygon points="370.8,428.1 445.7,450.7 471.5,432.2 396.6,409.6" fill="#c7b7ef"/><polygon points="390.4,385.9 453.7,405.1 453.7,436.1 390.4,416.9" fill="#a4ff67"/><polygon points="453.7,405.1 456.7,402.9 456.7,433.9 453.7,436.1" fill="#886bab"/><polygon points="390.4,385.9 453.7,405.1 456.7,402.9 393.4,383.8" fill="#dfd5fa"/><path d="M398.4,399.0 L432.0,409.1" fill="none"/><path d="M398.4,407.0 L423.4,414.5" fill="none"/></g><rect class="label-hit" x="447" y="386" width="176" height="52" rx="6"/><text x="453" y="407" class="machine-title">Специалист</text><text x="453" y="426" class="machine-sub">Роль в Знатоке</text></g><g class="machine-node" data-part="audit" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Основание. Источники ответа" tabindex="0"><path class="leader" d="M190 500 L253 507"/><g class="assembly"><polygon points="250.9,504.9 352.7,535.7 352.7,544.7 250.9,513.9" fill="#ac9dbf"/><polygon points="352.7,535.7 375.5,519.3 375.5,528.3 352.7,544.7" fill="#9383a8"/><polygon points="250.9,504.9 352.7,535.7 375.5,519.3 273.7,488.6" fill="#ded6ee"/><path d="M265.7,505.1 L339.6,527.5" fill="none"/><path d="M269.9,502.1 L340.0,523.3" fill="none"/><path d="M274.1,499.1 L340.3,519.1" fill="none"/><path d="M278.3,496.1 L340.7,514.9" fill="none"/></g><rect class="label-hit" x="14" y="474" width="176" height="52" rx="6"/><text x="20" y="495" class="machine-title">Основание</text><text x="20" y="514" class="machine-sub">Источники ответа</text></g></svg></div>
 <aside id="machine-detail" class="machine-detail" aria-label="Техническое описание выбранного узла">
 <p class="machine-type"></p><h3></h3><p class="machine-summary"></p><dl></dl><code></code>
 </aside></div>
 <p class="machine-help">Наведите на деталь или выберите её касанием. С клавиатуры используйте Tab.</p>
 
-    <div class="table-wrap reveal" style="animation-delay: 0.2s;">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Компонент</th><th>Назначение</th><th>Ключевые атрибуты</th><th>Ответственный</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Коннекторы источников</b></td><td>Забирают документы и метаданные из корпоративных систем только разрешённым способом</td><td>API, экспорт, пакетный обмен, хэш файла, source_system, source_object_id</td><td>Владелец содержания</td>
-          </tr>
-          <tr>
-            <td><b>Реестр документов и редакций</b></td><td>Хранит исходный файл, хэш, источник, редакцию, статус согласования, связи между материалами</td><td>document_id, revision_id, status, version, owner, created_at, ingested_at</td>
-          </tr>
-          <tr>
-            <td><b>Конвейер обработки</b></td><td>Извлекает текст и структуру, предлагает разметку, извлекает признаки применимости</td><td>OCR, LLM-помощь, подтверждение владельцем, content_hash, флаги верификации</td>
-          </tr>
-          <tr>
-            <td><b>Каталог применимости</b></td><td>Структурированные признаки: продукт, процесс, тип события, стадия, дата начала/конца действия, статус, разрешённые роли, владелец, зависимости</td><td>продукт, процесс, event_type, stage, effective_from, effective_to_exclusive, allowed_roles</td>
-          </tr>
-          <tr>
-            <td><b>Поисковый слой</b></td><td>Точная фильтрация по метаданным, затем полнотекстовый и семантический поиск только внутри допустимого набора</td><td>BM25, эмбеддинги, фильтры по roli/дате/продукту, дедупликация</td>
-          </tr>
-          <tr>
-            <td><b>API шлюз помощника</b></td><td>Аутентификация запроса, контекст дела, отбор правил, формирование пакета доказательств, валидация результата модели</td><td>роль, продукт, дата события, этап, correlation ID, код выпуска</td>
-          </tr>
-          <tr>
-            <td><b>Публикация выпусков</b></td><td>Собирает проверенную версию каталога в неизменяемый выпуск. Активация атомарная</td><td>release_id, время публикации, контрольные суммы, статус верификации, active_release</td>
-          </tr>
-          <tr>
-            <td><b>Аудит и аналитика</b></td><td>Записывает события для расследования, оценки качества, затрат и пилота</td><td>выпуск, коды, ID пунктов, причина выбора, потребление ресурсов, timestamp</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="route-grid" aria-label="Два запроса к сервису знаний">
+      <article><code>POST /v1/resolve</code><h3>Выбрать регламент</h3>
+        <p>PostgreSQL проверяет роль, продукт, дату, вид ДТП и этап. Подходит одна утверждённая редакция - сервис возвращает её пункты. При нескольких совпадениях или отсутствии основания рекомендует передачу человеку.</p>
+        <p class="route-example">4 октября 2026 года · «Авто Плюс» · регистрация ДТП с двумя автомобилями. Ожидаемое основание - УР-31, ред. 4, п. 2.1.</p></article>
+      <article><code>POST /v1/search</code><h3>Найти выдержки</h3>
+        <p>Знаток запрашивает до пяти фрагментов по вопросу сотрудника. В запрос входят роль и продукт. Результат содержит текст, код документа и редакцию. Номер фрагмента показывает его место в индексе.</p>
+        <p class="route-example">Поиск может вернуть опубликованный скрипт или предыдущую редакцию. Чтобы использовать выдержку как основание, нужно сверить её с регламентом на дату события.</p></article>
     </div>
-
-<div class="contours">
-  <h3>Как правило попадает в ответ</h3>
-  <div class="circuit edit"><b>Административный контур</b><span>Загрузка источника</span><i>→</i><span>Проверка владельцем</span><i>→</i><span>Публикация или отзыв</span></div>
-  <div class="circuit read"><b>Операционный контур</b><span>Вопрос сотрудника</span><i>→</i><span>Права и дата события</span><i>→</i><span>Разрешённый пункт</span></div>
-  <details><summary>Почему похожий документ может не подойти?</summary><p>Письмо, проект УР-32 и утверждённый регламент могут описывать одно событие. Поиск по сходству найдёт все три. Статус, редакция и права определяют, что можно использовать. Закрытая памятка УР-57 не попадает в ответ оператору.</p><p>Коннекторы, редакторы и поиск используют отдельные служебные учётные записи. Поиску доступно только чтение опубликованных и разрешённых данных.</p></details>
-</div></div></section>
+    <div class="knowledge-notes">
+      <details><summary>Как работает гибридный поиск RAG</summary>
+        <ol>
+          <li><b>Подготовка.</b> Аннотации и пункты разбиваются на фрагменты до 500 символов с перекрытием 100 символов по умолчанию. Для каждого сохраняются текст, редакция, ссылка на исходный пункт и метки доступа.</li>
+          <li><b>Два способа поиска.</b> PostgreSQL ищет по словам с учётом русского языка. Многоязычная модель MiniLM переводит вопрос и тексты в векторы из 384 чисел. Индекс FAISS находит близкие векторы, поэтому «когда перечислят деньги» может оказаться рядом с «сроком выплаты».</li>
+          <li><b>Порядок результатов.</b> Метод RRF учитывает положение фрагмента в двух списках. Если доступна модель повторного ранжирования (cross-encoder), она сравнивает вопрос с лучшими кандидатами и уточняет порядок.</li>
+          <li><b>Передача агенту.</b> После отбора по роли и продукту от каждой пары «код + редакция» остаётся до одной выдержки. Передача найденного текста модели вместе с вопросом и есть RAG.</li>
+        </ol>
+      </details>
+      <details><summary>Как Знаток отвечает при нехватке данных или сбое</summary>
+        <p>Если не указан продукт, дата, вид события или этап, агент просит уточнить карточку. Если сервис знаний недоступен, предлагает повторить запрос или обратиться к владельцу процесса.</p>
+        <p>Если сервис доступен, но строгий отбор вернул передачу, Знаток пробует поиск по фрагментам. При совпадении он может показать выдержку или сформулировать ответ через Ollama. Для пилота команда должна проверить, сохраняется ли передача человеку при конфликте оснований.</p>
+      </details>
+      <details><summary>Что запускается на сервере и что открыто на сайте</summary>
+        <p>На сайте доступны учебные звонки и форма вопроса. Для живого ответа браузер отправляет запрос в API Знатока. Адрес задаётся в разделе <a href="#api-settings">«Подключение к серверу»</a>.</p>
+        <p>На стенде Знаток работает на порту 8001, сервис знаний - на 8000. PostgreSQL хранит документы и фрагменты. FAISS хранит поисковый индекс, Redis может кешировать результат выбора регламента. Локальная Ollama формулирует текст, когда доступна.</p>
+        <p>В текущем API роль задаётся в запросе. Для корпоративного пилота запланированы вход через учётную запись сотрудника, постоянный журнал, управляемые выпуски правил и их отзыв.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
 <section id="data"><div class="container">
-<div class="section-header"><h2>Модель данных слоя знаний</h2><p>У документа один постоянный идентификатор. Ссылка в ответе ведёт глубже: к конкретной редакции и пункту, который действовал на дату события.</p></div>
-<div class="record-sheet"><div class="record-line"><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M5 19h23l6 7h47v39H5z" fill="#b5a2df"/><path d="M11 30h66v30H11z" fill="#f3edff"/><path d="M6 38h77l-8 31H0z" fill="#cbb9ef"/></svg><code>Document</code><h3>Документ</h3><p>УР-31</p><details><summary>Поля сущности</summary><p>document_id, source_system, source_object_id, document_type (регламент / скрипт / карточка продукта / письмо / проект / архив / пример дела), owner_id, created_at, ingested_at, связи supersedes / related_to / depends_on.</p></details></article><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="m9 46 48-15 24 11-48 18z" fill="#bea8df"/><path d="m9 37 48-15 24 11-48 18z" fill="#e1d5f1"/><path d="m9 28 48-15 24 11-48 18z" fill="#f9f6fc"/><path d="m37 28 22-7"/></svg><code>Revision</code><h3>Редакция</h3><p>Редакция 4</p><details><summary>Поля сущности</summary><p>revision_id, document_id, revision_number, content_hash (SHA-256), ссылка на файл, approval_status (draft / pending / approved / published / withdrawn / archived / rejected), approved_by, approved_at, published_at, effective_from, effective_to_exclusive, product_scope, process_scope, event_type, stage, allowed_roles, review_due_at, withdrawn_at.</p></details></article><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M17 8h43l12 13v47H17z" fill="#fff"/><path d="M58 10v13h13M25 30h36M25 36h28"/><path d="M23 43h38v10H23z" fill="#a2f769"/></svg><code>Clause</code><h3>Пункт</h3><p>Пункт 2.4</p><details><summary>Поля сущности</summary><p>clause_id, revision_id, clause_ref (устойчивый якорь, например 2.4), текст пункта, заголовок, родительский раздел, страницы/якоря/координаты, оговорки, исключения, ссылки на связанные пункты, поисковый текст, теги, подтверждённые владельцем.</p></details></article></div><div class="record-joins"><article><code>Release</code><h3>Выпуск каталога</h3><p>Фиксирует набор редакций</p><details><summary>Поля сущности</summary><p>release_id, время публикации, автор/процесс сборки, набор included revision_id, контрольные суммы, версия схемы, статус валидаций, активный выпуск (обновляется атомарно).</p></details></article><article><code>Access policy</code><h3>Политика доступа</h3><p>Ограничивает выбор по роли</p><details><summary>Поля сущности</summary><p>субъект/роль/группа, область доступа, источник истины, время синхронизации, запреты, аварийный отзыв, версия политики, использованная в запросе.</p></details></article><article><code>Query audit event</code><h3>Событие аудита</h3><p>Связывает ответ с источником</p><details><summary>Поля сущности</summary><p>correlation ID, дата, роль/группа, идентификатор выпуска, используемые коды, ID пунктов, исход (answer/clarify/escalate), потребление ресурсов.</p></details></article></div></div><div class="date-rule"><h3>Какая редакция действует?</h3><div class="date-track"><span>Ред. 3 · до 30 сентября включительно</span><span>Ред. 4 · с 1 октября</span></div><p>В проектной модели начало интервала включено, конец исключён. Открытый конец допустим для действующей редакции. Если период или статус неизвестен, автоматическое применение блокируется.</p></div></div></section>
+  <div class="section-header"><h2>Что хранит слой знаний</h2><p>У регламента есть редакция и пункты. Для поиска рядом хранятся небольшие фрагменты. Эти записи связаны, поэтому можно проследить путь от выдержки до исходного документа.</p></div>
+  <div class="record-sheet"><div class="record-line">
+<article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M5 19h23l6 7h47v39H5z" fill="#b5a2df"/><path d="M11 30h66v30H11z" fill="#f3edff"/><path d="M6 38h77l-8 31H0z" fill="#cbb9ef"/></svg><code>documents</code><h3>Карточка источника</h3><p>Код, тип и владелец</p><details><summary>Подробнее</summary><p>В PostgreSQL каждая строка таблицы documents относится к редакции. Хранятся код, владелец, статус, тип источника и метаданные. Для импортированного текста записаны происхождение, ссылка и хэш файла.</p></details></article>
+<article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="m9 46 48-15 24 11-48 18z" fill="#bea8df"/><path d="m9 37 48-15 24 11-48 18z" fill="#e1d5f1"/><path d="m9 28 48-15 24 11-48 18z" fill="#f9f6fc"/><path d="m37 28 22-7"/></svg><code>code + revision</code><h3>Редакция</h3><p>УР-31 · редакция 4</p><details><summary>Подробнее</summary><p>Пара «код + номер редакции» уникальна. Поля effective_from и effective_to задают период. Массивы products, event_types, stages и allowed_roles указывают область применения и доступ.</p></details></article>
+<article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M17 8h43l12 13v47H17z" fill="#fff"/><path d="M58 10v13h13M25 30h36M25 36h28"/><path d="M23 43h38v10H23z" fill="#a2f769"/></svg><code>clauses</code><h3>Пункт регламента</h3><p>УР-31 · ред. 4 · п. 2.4</p><details><summary>Подробнее</summary><p>Поле clauses содержит пункты редакции. У пункта есть обозначение, текст и применимые этапы. На этом уровне сотрудник может проверить официальное основание ответа.</p></details></article>
+  </div><div class="record-joins">
+<article><code>document_chunks</code><h3>Фрагмент для поиска</h3><p>Текст и связь с редакцией</p><details><summary>Подробнее</summary><p>В таблице document_chunks хранятся текст, код документа, номер редакции, номер фрагмента и метаданные. Если в исходном тексте есть обозначение пункта, оно хранится отдельно от поискового номера.</p></details></article>
+<article><code>FAISS</code><h3>Индекс по смыслу</h3><p>Вектор → фрагмент</p><details><summary>Подробнее</summary><p>Файл индекса содержит числовые представления текстов. Карта соответствия связывает позицию в FAISS с записью PostgreSQL. При изменении текстов индекс нужно обновить.</p></details></article>
+<article><code>AskResponse</code><h3>Ответ сотруднику</h3><p>Исход, текст и источники</p><details><summary>Подробнее</summary><p>Знаток возвращает текст, ссылки, недостающие факты, адресата передачи и признак использования модели. Для ответа по регламенту есть идентификаторы пунктов. Постоянный аудит обращений предусмотрен для пилота.</p></details></article>
+  </div></div>
+  <div class="date-rule"><h3>Как дата ДТП меняет ответ</h3>
+    <div class="date-track"><span>29 сентября · УР-31/пред, ред. 3</span><span>4 октября · УР-31, ред. 4</span></div>
+    <p>Для «Авто Плюс» и ДТП с двумя автомобилями старая редакция допускает передачу заявления и фото на рассмотрение. С 1 октября новой редакции этого достаточно для регистрации. Перед рассмотрением специалист сверяет комплект. Дата звонка в обоих случаях может быть одной и той же (задание, стр. 10-11).</p>
+  </div>
+  <div class="corpus-snapshot" id="corpus">
+    <h3>Состав базы в архиве от 9 декабря 2026 года</h3>
+    <dl><div><dt>107</dt><dd>записей документов и редакций</dd></div><div><dt>27 931</dt><dd>поисковый фрагмент</dd></div><div><dt>9</dt><dd>фрагментов с метками «контакт-центр» и «Авто Плюс»</dd></div></dl>
+    <p>Семь источников «Модерна» дают 17 фрагментов. Ещё 100 внешних страховых материалов дают 27 914. У всех внешних записей списки ролей и продуктов пусты, поэтому обычный запрос оператора по «Авто Плюс» их отсеивает. Девять фрагментов проходят две метки до ранжирования. Применимость регламента проверяется отдельно.</p>
+    <details><summary>Откуда взялись внешние материалы и что означают числа</summary>
+      <p>Внешний набор собран из 99 PDF и одного DOCX шести страховщиков. Манифест учитывает 3 398 страниц. В импортируемом JSON находятся тексты, метаданные и ссылки на оригиналы. Это корпус для испытаний поиска. Чтобы использовать отдельный материал в работе «Модерна», владелец должен подтвердить его назначение и доступ.</p>
+      <p>Числа пересчитаны по таблицам documents и document_chunks в SQL-дампе этой поставки. Сервис также имеет маршрут /v1/search/stats для статистики запущенного индекса. Указанные в README два миллиона документов - цель масштабирования. Результатов нагрузочного испытания на этом объёме в архиве нет.</p>
+    </details>
+  </div>
+</div></section>
+
 <section id="lifecycle"><div class="container">
-<div class="section-header"><h2>Жизненный цикл контента</h2><p>Проследите путь одного правила от регистрации до отзыва. Выберите этап, чтобы увидеть ответственного и запись, которая останется после его работы.</p></div>
+<div class="section-header"><h2>Жизненный цикл контента</h2><p>Так команда предлагает вести правила в пилоте. Выберите этап, чтобы увидеть ответственного. В прототипе уже работают хранение редакций, отбор регламента и поиск выдержек. Согласование, отзыв и журнал изменений предстоит подключить.</p></div>
 <div class="cycle-layout"><div class="cycle-plate"><svg viewBox="0 0 300 300" role="group" aria-label="Выбор этапа жизненного цикла"><circle cx="150" cy="150" r="105" fill="none" stroke="#ad9ac3" stroke-width="2" stroke-dasharray="3 5"/><a href="#content-stage-1" data-milestone="0" aria-label="1. Регистрация"><circle cx="150.00" cy="45.00" r="19"/><text x="150.00" y="51.00" text-anchor="middle">1</text></a><a href="#content-stage-2" data-milestone="1" aria-label="2. Утверждение и выпуск"><circle cx="249.86" cy="117.55" r="19"/><text x="249.86" y="123.55" text-anchor="middle">2</text></a><a href="#content-stage-3" data-milestone="2" aria-label="3. Отбор для дела"><circle cx="211.72" cy="234.95" r="19"/><text x="211.72" y="240.95" text-anchor="middle">3</text></a><a href="#content-stage-4" data-milestone="3" aria-label="4. Ответ сотруднику"><circle cx="88.28" cy="234.95" r="19"/><text x="88.28" y="240.95" text-anchor="middle">4</text></a><a href="#content-stage-5" data-milestone="4" aria-label="5. Обновление и отзыв"><circle cx="50.14" cy="117.55" r="19"/><text x="50.14" y="123.55" text-anchor="middle">5</text></a><path d="M116 126h34l9 9h27v46h-70z" fill="#b8a4d5" stroke="#40244f" stroke-width="2"/><path d="M123 138h55v32h-55z" fill="white" stroke="#40244f"/><path d="m112 150 77-1-9 37h-68z" fill="#cbb9ec" stroke="#40244f" stroke-width="2"/><path d="M122 161h29" stroke="#40244f" stroke-width="3"/></svg></div>
-<div class="cycle-list"><details name="content-stage" data-stage="0" id="content-stage-1" open><summary><span>01</span>Регистрация</summary><div><b>Владелец содержания</b><p>Заносит источник, продукт, процесс, статус, роли, редакцию, даты действия и связи со скриптами.</p><p class="trace"><strong>След в системе</strong> Карточка редакции и зависимости.</p></div></details><details name="content-stage" data-stage="1" id="content-stage-2"><summary><span>02</span>Утверждение и выпуск</summary><div><b>Методолог, владелец, редактор</b><p>Методолог проверяет применимость, владелец утверждает правило, редактор публикует выпуск. Спорный временный порядок возвращают владельцу.</p><p class="trace"><strong>След в системе</strong> Кто утвердил и опубликовал, когда и на каком основании.</p></div></details><details name="content-stage" data-stage="2" id="content-stage-3"><summary><span>03</span>Отбор для дела</summary><div><b>Рабочее место и слой знаний</b><p>Передают продукт, роль, дату события и этап дела. Шлюз ограничивает доступ до формирования контекста. Поиск отбирает применимую редакцию.</p><p class="trace"><strong>След в системе</strong> Выпуск, подборка и пункты для конкретного запроса.</p></div></details><details name="content-stage" data-stage="3" id="content-stage-4"><summary><span>04</span>Ответ сотруднику</summary><div><b>Помощник и сотрудник</b><p>Возвращают допустимую подсказку со ссылкой. При конфликте уточняют сведения или передают вопрос человеку.</p><p class="trace"><strong>След в системе</strong> Исход запроса и маршрут передачи.</p></div></details><details name="content-stage" data-stage="4" id="content-stage-5"><summary><span>05</span>Обновление и отзыв</summary><div><b>Владелец процесса и редактор</b><p>Отзывают устаревшие подсказки, обновляют ссылки и проверяют затронутые ответы. Историческая редакция остаётся доступной для проверки. Изменённое правило снова проходит согласование.</p><p class="trace"><strong>След в системе</strong> Причина изменения, автор, зависимости и результаты повторной проверки.</p></div></details></div></div><details class="feedback-loop"><summary>↺ Что происходит с вопросом без ответа?</summary><p>Старший смены или методолог принимает вопрос. Владелец связывает исправление с источником, повторяет проверку и находит затронутые обращения. Команда согласует ответственного, срок исправления и порядок срочного отзыва.</p></details>
+<div class="cycle-list"><details name="content-stage" data-stage="0" id="content-stage-1" open><summary><span>01</span>Регистрация</summary><div><b>Владелец содержания</b><p>Заносит источник, продукт, процесс, статус, роли, редакцию, даты действия и связи со скриптами.</p><p class="trace"><strong>Что фиксируется в пилоте</strong> Карточка редакции и зависимости.</p></div></details><details name="content-stage" data-stage="1" id="content-stage-2"><summary><span>02</span>Утверждение и выпуск</summary><div><b>Методолог, владелец, редактор</b><p>Методолог проверяет применимость, владелец утверждает правило, редактор публикует выпуск. Спорный временный порядок возвращают владельцу.</p><p class="trace"><strong>Что фиксируется в пилоте</strong> Кто утвердил и опубликовал, когда и на каком основании.</p></div></details><details name="content-stage" data-stage="2" id="content-stage-3"><summary><span>03</span>Отбор для дела</summary><div><b>Рабочее место и слой знаний</b><p>Передают роль, продукт, дату, вид события и этап дела. Сервис отбирает подходящий регламент. Отдельно агент запрашивает доступные выдержки по вопросу.</p><p class="trace"><strong>Что фиксируется в пилоте</strong> Код и редакция документа, ссылки на пункты в ответе сервиса.</p></div></details><details name="content-stage" data-stage="3" id="content-stage-4"><summary><span>04</span>Ответ сотруднику</summary><div><b>Помощник и сотрудник</b><p>Сотрудник проверяет основание подсказки. В пилоте спор между регламентами должен разбирать уполномоченный специалист. Сейчас агент может вернуть найденную выдержку и после сигнала о конфликте.</p><p class="trace"><strong>Что фиксируется в пилоте</strong> Исход запроса и маршрут передачи.</p></div></details><details name="content-stage" data-stage="4" id="content-stage-5"><summary><span>05</span>Обновление и отзыв</summary><div><b>Владелец процесса и редактор</b><p>Отзывают устаревшие подсказки, обновляют ссылки и проверяют затронутые ответы. Историческая редакция остаётся доступной для проверки. Изменённое правило снова проходит согласование.</p><p class="trace"><strong>Что фиксируется в пилоте</strong> Причина изменения, автор, зависимости и результаты повторной проверки.</p></div></details></div></div><details class="feedback-loop"><summary>↺ Что происходит с вопросом без ответа?</summary><p>Старший смены или методолог принимает вопрос. Владелец связывает исправление с источником, повторяет проверку и находит затронутые обращения. Команда согласует ответственного, срок исправления и порядок срочного отзыва.</p></details>
 </div></section>
 
 <section id="access">
   <div class="container">
     <div class="section-header reveal">
       <h2>Права доступа к семи документам кейса</h2>
-      <p>ACL-фильтр работает до попадания текста в модель. Закрытые материалы не попадают в ответ оператору CC.</p>
+      <p>В таблице показаны роли из реестра кейса и пригодность документа для строгого отбора. Видимый скрипт может встретиться в поиске. Для выбора правила по делу сервис требует утверждённый регламент и совпадение с обстоятельствами события. Задание, стр. 10-12.</p>
     </div>
     <div class="table-wrap reveal">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Документ</th><th>Код</th><th>Статус</th><th>Доступные роли</th><th>Запрещено</th><th>Одобренное правило</th><th>Комментарий</th>
+            <th>Документ</th><th>Код</th><th>Статус</th><th>Доступные роли</th><th>Запрещено</th><th>Проходит строгий отбор</th><th>Комментарий</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Скрипт оператора «Документы после ДТП»</td><td class="money">БК-104</td><td>Опубликован, v3</td><td>cc, cl</td><td>—</td><td><span class="badge badge-info">Да</span></td><td>Ссылка ведёт на архив УР-31 (конфликт с ред. 4)</td>
+            <td>Скрипт оператора «Документы после ДТП»</td><td class="money">БК-104</td><td>Опубликован, v3</td><td>cc, cl</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Ссылка ведёт на архив УР-31 (конфликт с ред. 4)</td>
           </tr>
           <tr>
             <td>Порядок регистрации дела «Авто Плюс»</td><td class="money">УР-31</td><td>Утверждён и опубликован, v4</td><td>cc, cl</td><td>—</td><td><span class="badge badge-info">Да</span></td><td>Действует для событий с 01.10.2026. Пункты 2.1, 2.4, 3.2, 5.1</td>
@@ -708,7 +700,7 @@
             <td>Письмо о временном порядке приёма копий</td><td class="money">П-18</td><td>Письмо вне реестра решений</td><td>cl</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Не утверждено, нет срока окончания</td>
           </tr>
           <tr>
-            <td>Памятка дополнительной проверки</td><td class="money">УР-57</td><td>Рабочая памятка, закрыта</td><td>cl, control</td><td><b>cc</b></td><td><span class="badge badge-info">Да</span></td><td>Контакт-центр не видит. Только публичный этап.</td>
+            <td>Памятка дополнительной проверки</td><td class="money">УР-57</td><td>Рабочая памятка, закрыта</td><td>cl, control</td><td><b>cc</b></td><td><span class="badge badge-escalate">Нет</span></td><td>Контакт-центр не видит. Только публичный этап.</td>
           </tr>
           <tr>
             <td>Изменение порядка с декабря</td><td class="money">УР-32/проект</td><td>Проект на согласовании</td><td>cl_manager</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Не утверждён, не в действующих ответах</td>
@@ -720,11 +712,11 @@
       </table>
     </div>
     <div class="warning-box reveal" style="animation-delay: 0.2s;">
-      <h4>Примеры контроля доступа</h4>
+      <h4>Как проверить границы доступа</h4>
       <ul style="margin-top: 10px; padding-left: 24px; color: var(--soft);">
-        <li>q04 (cc, УР-57): документ явно запрещён для роли cc → не попадает в цитаты, не показывается в ответе.</li>
-        <li>q05 (cl, УР-32/проект): проект не утверждён → не является основанием для ответа.</li>
-        <li>q06 (cl, КЕЙС-204): другой продукт, не одобренное правило → не используется для «Авто Плюс».</li>
+        <li>Вопрос 4. Оператору доступен публичный этап дела. Внутренние признаки проверки из УР-57 ему закрыты.</li>
+        <li>Вопрос 5. Специалисту по урегулированию закрыт проект УР-32. Его может читать руководитель, но проект ещё не утверждён для решения по делу.</li>
+        <li>Вопрос 6. КЕЙС-204 разбирает «Авто Стандарт». Для «Авто Плюс» требуется собственное основание.</li>
       </ul>
     </div>
   </div>
@@ -772,7 +764,7 @@
           <textarea id="ask-question" rows="3" placeholder="Какую редакцию применить к этому ДТП?" required></textarea>
           <button type="submit" class="office-primary" id="ask-btn">Спросить Знатока <span aria-hidden="true">↗</span></button>
           <p id="ask-status" role="status"></p>
-          <div id="ask-result" class="office-answer" hidden><h4 id="ask-result-title"></h4><p id="ask-answer"></p><div id="ask-citations"></div>
+          <div id="ask-result" class="office-answer" hidden><h4 id="ask-result-title"></h4><p id="ask-answer"></p><div id="ask-citations"></div><dl id="ask-context" class="answer-context"></dl>
             <details id="ask-details"><summary>Детали ответа</summary><pre id="ask-json"></pre></details>
           </div>
           <details class="office-settings" id="api-settings"><summary>Подключение к серверу</summary>
@@ -824,19 +816,19 @@
 <section id="constraints">
   <div class="container">
     <div class="section-header reveal">
-      <h2>Ограничения ТЗ и соответствие решению</h2>
-      <p>Все условия кейса соблюдены в архитектуре и реализации.</p>
+      <h2>Условия кейса и готовность к пилоту</h2>
+      <p>В задании определены бюджет, сроки, состав команды и полномочия сотрудника (стр. 4, 6, 10-13). Ниже указано, что можно показать на прототипе и что команда планирует для внедрения.</p>
     </div>
     <div class="table-wrap reveal">
       <table class="data-table">
         <thead>
           <tr>
-            <th>Ограничение ТЗ</th><th>Значение</th><th>Как соблюдено в решении</th>
+            <th>Ограничение ТЗ</th><th>Значение</th><th>Что есть сейчас или предусмотрено в пилоте</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Бюджет 2027</td><td>не более 36 млн RUB</td><td>Резерв 0,4 млн ₽ при условиях сметы выше</td>
+            <td>Бюджет 2027</td><td>не более 36 млн ₽</td><td>Резерв 0,4 млн ₽ при условиях сметы выше</td>
           </tr>
           <tr>
             <td>Техническая команда</td><td>не более 4 специалистов</td><td>До июля доступно 24 чел.-мес., по плану остаётся до 6</td>
@@ -851,22 +843,22 @@
             <td>Решение о расширении</td><td>до 1 июля 2027</td><td>Контрольная точка: качество, процесс, экономика</td>
           </tr>
           <tr>
-            <td>ИИ и выплаты</td><td>не принимает решение о выплате</td><td>Агент формулирует только реплику/уточнение/передачу</td>
+            <td>ИИ и выплаты</td><td>не принимает решение о выплате</td><td>Знаток показывает реплику, уточнение или передачу. Решение принимает сотрудник</td>
           </tr>
           <tr>
-            <td>ИИ и договор</td><td>не меняет условия договора</td><td>Явно запрещено в правилах агента</td>
+            <td>ИИ и договор</td><td>не меняет условия договора</td><td>Форма возвращает подсказку и основания. Изменение договора остаётся в ведении сотрудника</td>
           </tr>
           <tr>
-            <td>Доступ по ролям</td><td>cc / cl / control / cl_manager</td><td>ACL-фильтр до контекста ИИ; УР-57 скрыта для CC</td>
+            <td>Доступ по ролям</td><td>cc / cl / control / cl_manager</td><td>Роль и продукт ограничивают поиск. УР-57 закрыта для контакт-центра. Сейчас роль выбирают в форме</td>
           </tr>
           <tr>
-            <td>Замена систем</td><td>запрещена в 2027</td><td>Используются существующие интерфейсы (РМО, карточка дела)</td>
+            <td>Замена систем</td><td>запрещена в 2027</td><td>Для пилота предусмотрены рабочее место оператора и карточка дела. На сайте показан учебный интерфейс</td>
           </tr>
           <tr>
-            <td>Интеграция</td><td>РМО оператора или карточка дела</td><td>Адаптеры для обеих точек подключения</td>
+            <td>Интеграция</td><td>РМО оператора или карточка дела</td><td>Сайт отправляет вопрос в API Знатока. Подключение к корпоративным системам предстоит выполнить</td>
           </tr>
           <tr>
-            <td>Выпуск каталога</td><td>раз в сутки в 00:00 МСК</td><td>Ночная публикация, откат к последнему пригодному выпуску</td>
+            <td>Обновление правил</td><td>Редакция должна соответствовать дате события</td><td>Прототип учитывает сроки действия в PostgreSQL. Управляемый выпуск и откат - предложение команды для пилота</td>
           </tr>
         </tbody>
       </table>
@@ -878,7 +870,7 @@
   <div class="container">
     <span class="brand-footer">Слой знаний «Модерн»</span>
     <p>Учебный кейс AI for Business Cup ’26 × «Ренессанс страхование». «Модерн» и показатели вымышлены; данные не являются официальной позицией партнёра.</p>
-    <p><a href="http://127.0.0.1:8001/docs">API документация</a></p>
+    <p><a href="#api-settings">Подключение к API Знатока</a></p>
   </div>
 </footer>
 

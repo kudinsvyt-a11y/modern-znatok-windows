@@ -305,4 +305,33 @@ section { scroll-margin-top: 65px; }
   margin-top: 8px;
 }
 
-</style>
+.route-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.route-grid article, .corpus-snapshot {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--panel);
+}
+.route-grid code { color: var(--modern-lime); font: 600 .86rem/1.4 ui-monospace, monospace; }
+.route-grid h3, .corpus-snapshot h3 { margin: 8px 0 12px; font-size: clamp(21px, 2vw, 29px); line-height: 1.18; }
+.route-grid p, .knowledge-notes p, .knowledge-notes li, .corpus-snapshot p { color: var(--soft); line-height: 1.65; }
+.route-grid .route-example { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; }
+.knowledge-notes, .corpus-snapshot { margin-top: 26px; }
+.knowledge-notes details { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.knowledge-notes summary, .corpus-snapshot summary { cursor: pointer; font-weight: 650; }
+.knowledge-notes details :is(ol,p), .corpus-snapshot details p { margin-top: 10px; max-width: 91ch; }
+.knowledge-notes ol { padding-left: 1.5em; }
+.knowledge-notes li + li { margin-top: 6px; }
+.knowledge-notes a { color: var(--modern-lime); }
+.corpus-snapshot dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.corpus-snapshot dt { color: var(--modern-lime); font-weight: 680; font-size: clamp(27px, 3vw, 42px); line-height: 1.12; }
+.corpus-snapshot dd { color: var(--soft); line-height: 1.45; margin-top: 5px; }
+.corpus-snapshot details { margin-top: 18px; }
+.answer-context { font-size: 14px; line-height: 1.45; }
+.answer-context dt { margin-top: 10px; color: #503d5d; font-weight: 700; }
+.answer-context dd { margin: 1px 0 0; }
+#api-settings { scroll-margin-top: 85px; }
+@media (max-width: 700px) {
+  .route-grid, .corpus-snapshot dl { grid-template-columns: 1fr; }
+  .corpus-snapshot dl div { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+}

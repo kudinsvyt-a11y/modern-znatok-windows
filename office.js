@@ -17,41 +17,6 @@ async function askQuestion(formData) {
     return await response.json();
 }
 
-async function fetchEconomy() {
-    const baseUrl = getApiBase();
-    const url = baseUrl + '/economy';
-
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-    }
-
-    return await response.json();
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Загружаем экономические данные
-    (async () => {
-        try {
-            const econData = await fetchEconomy();
-            const econGross = document.getElementById('econ-gross');
-            const econNet = document.getElementById('econ-net');
-            if (econGross && econData) {
-                econGross.textContent = formatRUB(econData.model_savings || 0);
-            }
-            if (econNet && econData) {
-                econNet.textContent = formatRUB(econData.model_effect || 0);
-            }
-        } catch (e) {
-            console.log('Не удалось загрузить экономику:', e);
-        }
-    })();
-});
-
-function formatRUB(num) {
-    return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 }).format(num);
-}
-
 function drawSignal() {
   // Статичная иллюстрация сигнала в учебном окне звонка.
   const svgNS = "http://www.w3.org/2000/svg";
@@ -93,17 +58,21 @@ function drawSignal() {
     }
   }
   buttons.forEach(button => button.addEventListener('click', () => selectOffice(button.dataset.office)));
-  function followHash() {
-    if (['#ask-form', '#office-znatok'].includes(location.hash)) {
+  function followHash(hash) {
+    if (hash === '#agent') {
+      selectOffice('workplace');
+    } else if (['#ask-form', '#office-znatok', '#api-settings'].includes(hash)) {
       selectOffice('znatok');
-      byId('office-znatok').scrollIntoView();
+      if (hash === '#api-settings') settings.open = true;
+      const target = hash === '#api-settings' ? settings : byId('office-znatok');
+      target.scrollIntoView();
     }
   }
-  window.addEventListener('hashchange', followHash);
-  document.querySelectorAll('a[href="#ask-form"]').forEach(link => {
-    link.addEventListener('click', () => selectOffice('znatok'));
+  window.addEventListener('hashchange', () => followHash(location.hash));
+  document.querySelectorAll('a[href="#agent"], a[href="#ask-form"], a[href="#api-settings"]').forEach(link => {
+    link.addEventListener('click', () => followHash(link.hash));
   });
-  followHash();
+  followHash(location.hash);
 
   function renderCall(card, button) {
     selectedCall = card;
@@ -220,7 +189,24 @@ function drawSignal() {
       if (version !== requestVersion) return;
       byId('ask-result-title').textContent = data.outcome_title || 'Ответ';
       byId('ask-answer').textContent = data.employee_text || 'Ответ не получен';
-      byId('ask-citations').textContent = data.citations?.length ? 'Источники: ' + data.citations.join(', ') : 'Источники не найдены';
+      byId('ask-citations').textContent = data.citations?.length
+        ? 'Источники: ' + data.citations.join(' · ') : 'В этом ответе сервер не указал источники.';
+      const context = byId('ask-context');
+      context.replaceChildren();
+      const notes = [
+        ['Что учесть', data.missing_or_conflicting_facts?.join(' · ')],
+        ['Следующий шаг', data.handoff_to],
+        ['Формулировка', typeof data.llm_used === 'boolean'
+          ? (data.llm_used ? 'С участием локальной модели' : 'По логике сервиса') : null]
+      ];
+      for (const [label, value] of notes) {
+        if (!value) continue;
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        context.append(term, description);
+      }
       byId('ask-json').textContent = JSON.stringify(data, null, 2);
       result.hidden = false;
       status.textContent = 'Ответ получен.';
