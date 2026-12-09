@@ -40,7 +40,7 @@ function drawSignal() {
 
 (() => {
   const byId = id => document.getElementById(id);
-  const buttons = [...document.querySelectorAll('[data-office]')];
+  const znatokButton = document.querySelector('[data-office="znatok"]');
   const form = byId('ask-form');
   const result = byId('ask-result');
   const status = byId('ask-status');
@@ -55,16 +55,18 @@ function drawSignal() {
   let requestVersion = 0;
 
   function selectOffice(name) {
-    for (const button of buttons) {
-      const active = button.dataset.office === name;
-      button.setAttribute('aria-pressed', String(active));
-      byId(button.getAttribute('aria-controls')).hidden = !active;
-    }
+    const isZnatok = name === 'znatok';
+    byId('office-znatok').hidden = !isZnatok;
+    byId('office-workplace').hidden = isZnatok;
+    znatokButton.setAttribute('aria-pressed', String(isZnatok));
   }
-  buttons.forEach(button => button.addEventListener('click', () => selectOffice(button.dataset.office)));
+  znatokButton.addEventListener('click', () => { location.hash = '#ask-form'; });
   function followHash(hash) {
-    if (hash === '#agent') {
+    if (!hash) {
+      selectOffice('znatok');
+    } else if (hash === '#agent' || hash === '#office-workplace') {
       selectOffice('workplace');
+      if (hash === '#office-workplace') byId('office-workplace').scrollIntoView();
     } else if (['#ask-form', '#office-znatok', '#api-settings'].includes(hash)) {
       selectOffice('znatok');
       if (hash === '#api-settings') settings.open = true;

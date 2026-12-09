@@ -514,7 +514,7 @@
     <ul class="nav-links">
       <li><a href="#solution">Решение</a></li>
       <li><a href="#architecture">Архитектура</a></li>
-      <li><a href="#agent">Агент «Знаток»</a></li>
+      <li><a href="#ask-form">Агент «Знаток»</a></li>
       <li><a href="#economy">Экономика</a></li>
     </ul>
   </div>
@@ -645,7 +645,7 @@
         </ul>
       </details>
       <details><summary>Что запускается на сервере и что открыто на сайте</summary>
-        <p>На сайте доступны учебные звонки и форма вопроса. Для живого ответа браузер отправляет запрос в API Знатока. Адрес задаётся в разделе <a href="#api-settings">«Подключение к серверу»</a>.</p>
+        <p>На сайте доступны <a href="#agent">учебные звонки</a> и форма вопроса. Для живого ответа браузер отправляет запрос в API Знатока. Адрес задаётся в разделе <a href="#api-settings">«Подключение к серверу»</a>.</p>
         <p>На стенде Знаток работает на порту 8001, сервис знаний - на 8000. PostgreSQL хранит документы и фрагменты. FAISS хранит поисковый индекс, Redis может кешировать результат выбора регламента. Локальная Ollama формулирует текст, когда доступна.</p>
         <p>В текущем API роль задаётся в запросе. Для корпоративного пилота запланированы вход через учётную запись сотрудника, постоянный журнал, управляемые выпуски правил и их отзыв.</p>
       </details>
@@ -738,10 +738,9 @@
   <div class="section-header"><h2>Знаток на рабочем месте</h2></div>
   <div class="office-shell">
     <nav class="office-bar" aria-label="Рабочие места">
-      <button type="button" data-office="workplace" aria-controls="office-workplace" aria-pressed="true">Контакт-центр</button>
-      <button type="button" data-office="znatok" aria-controls="office-znatok" aria-pressed="false">Знаток</button>
+      <button type="button" data-office="znatok" aria-controls="office-znatok" aria-pressed="true">Знаток</button>
     </nav>
-    <div id="office-workplace" class="office-grid" aria-label="Контакт-центр">
+    <div id="office-workplace" class="office-grid" aria-label="Контакт-центр" hidden>
       <aside class="office-side">
         <p class="office-caption">Учебная смена · Автострахование</p><h3>Очередь звонков</h3>
         <div id="call-queue" class="call-queue" aria-label="Учебные обращения"></div>
@@ -760,7 +759,7 @@
         </div>
       </article>
     </div>
-    <div id="office-znatok" hidden>
+    <div id="office-znatok">
       <form id="ask-form" class="office-grid">
         <aside class="office-side">
           <p class="office-caption">Карточка обращения</p><h3>Контекст</h3>
