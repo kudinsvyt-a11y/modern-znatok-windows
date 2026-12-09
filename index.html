@@ -632,6 +632,10 @@
         <p>Если не указан продукт, дата, вид события или этап, агент просит уточнить карточку. Если сервис знаний недоступен, предлагает повторить запрос или обратиться к владельцу процесса.</p>
         <p>Если сервис доступен, но строгий отбор вернул передачу, Знаток пробует поиск по фрагментам. При совпадении он может показать выдержку или сформулировать ответ через Ollama. Для пилота команда должна проверить, сохраняется ли передача человеку при конфликте оснований.</p>
       </details>
+      <details><summary>Почему у выбранной редакции может не быть подходящего пункта</summary>
+        <p>Сервис сначала проверяет этапы всей редакции, затем этапы её отдельных пунктов. Для ДТП 29 сентября у УР-31/пред, ред. 3, разрешены регистрация и рассмотрение. Однако единственная выдержка в поле <code>clauses</code> размечена для рассмотрения. При регистрации строгий запрос может вернуть редакцию с пустым списком пунктов.</p>
+        <p>У УР-31, ред. 4, пункт 3.2 про скан помечен для проверки документов, но у всей редакции в поставке разрешены только регистрация и рассмотрение. При выборе этапа «Проверка документов» строгий отбор пропускает эту редакцию. Поиск по тексту всё ещё может найти выдержку. Эксперту пилота предстоит согласовать разметку редакции и её пунктов.</p>
+      </details>
       <details><summary>Где найти SQL, поиск и Знатока в архиве</summary>
         <ul class="archive-paths">
           <li><code>database/db_dump_schema.sql</code> описывает таблицы PostgreSQL. Соседний <code>db_dump_data.sql</code> восстанавливает записи документов и тексты фрагментов.</li>
@@ -763,8 +767,10 @@
           <label>Роль<select id="ask-role"><option value="cc">Контакт-центр</option><option value="cl">Урегулирование</option><option value="control">Контроль убытков</option><option value="cl_manager">Руководитель урегулирования</option></select></label>
           <label>Продукт<select id="ask-product"><option value="">Не указан</option><option>Авто Плюс</option><option>Авто Стандарт</option></select></label>
           <label>Дата события<input type="date" id="ask-event-date"></label>
-          <label>Вид события<input id="ask-event-type" placeholder="Например, ДТП"></label>
-          <label>Этап дела<input id="ask-case-stage" placeholder="Например, регистрация"></label>
+          <label>Вид события<input id="ask-event-type" list="ask-event-types" placeholder="ДТП с двумя автомобилями"></label>
+          <datalist id="ask-event-types"><option value="ДТП с двумя автомобилями"></option></datalist>
+          <label>Этап дела<input id="ask-case-stage" list="ask-stages" placeholder="Например, регистрация"></label>
+          <datalist id="ask-stages"><option value="Регистрация"></option><option value="Рассмотрение"></option><option value="Проверка документов"></option><option value="Решение"></option></datalist>
         </aside>
         <div class="office-main agent-body">
           <div class="agent-heading"><img src="assets/logos/modern-favicon.svg" width="44" height="44" alt=""><div><p class="office-caption">Слой знаний</p><h3>Знаток</h3></div></div>

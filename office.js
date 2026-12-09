@@ -47,6 +47,10 @@ function drawSignal() {
   const settings = byId('api-settings');
   const urlField = byId('api-url-input');
   const dateFormat = new Intl.DateTimeFormat('ru-RU', {dateStyle: 'long', timeZone: 'UTC'});
+  const stageCodes = new Map([
+    ['рассмотрение', 'review'],
+    ['проверка документов', 'document-review'],
+  ]);
   let selectedCall;
   let requestVersion = 0;
 
@@ -178,13 +182,14 @@ function drawSignal() {
     byId('ask-btn').disabled = true;
     status.textContent = 'Знаток обрабатывает вопрос…';
     try {
+      const stage = byId('ask-case-stage').value.trim();
       const data = await askQuestion({
         question: byId('ask-question').value,
         role: byId('ask-role').value,
         event_date: byId('ask-event-date').value || null,
         product: byId('ask-product').value || null,
         event_type: byId('ask-event-type').value || null,
-        case_stage: byId('ask-case-stage').value || null,
+        case_stage: stageCodes.get(stage.toLowerCase()) || stage || null,
       });
       if (version !== requestVersion) return;
       byId('ask-result-title').textContent = data.outcome_title || 'Ответ';
