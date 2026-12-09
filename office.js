@@ -1,4 +1,8 @@
-const getApiBase = () => localStorage.getItem('apiBaseUrl') || '';
+// The archive's local launch instructions serve the frontend on 8080 and the agent on 8001.
+const localArchiveApi = location.protocol === 'http:' && location.port === '8080'
+    && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    ? location.origin.replace(/:8080$/, ':8001') : '';
+const getApiBase = () => localStorage.getItem('apiBaseUrl') || localArchiveApi;
 
 async function askQuestion(formData) {
     const baseUrl = getApiBase();
@@ -66,7 +70,7 @@ async function askQuestion(formData) {
       }
     }
     localStorage.setItem('apiBaseUrl', value);
-    urlField.value = value;
+    urlField.value = getApiBase();
     clearAnswer();
     byId('api-status').textContent = value ? 'Адрес сохранён в этом браузере.' : 'Адрес сброшен.';
   });
