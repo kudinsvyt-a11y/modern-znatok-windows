@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Слой знаний «Модерн» — AI for Business Cup ’26</title>
+<style>
+  :root {
+    --bg: #230446;
+    --panel: #111;
+    --line: #303030;
+    --orange: #79ff3a;
+    --orange-hover: #c0ffa0;
+    --white: #fff;
+    --muted: #a6a6a6;
+    --soft: #d7d7d7;
+    --accent-glow: rgba(147, 130, 255, 0.25);
+    --mono: "JetBrains Mono", "Fira Mono", monospace;
+    --sans: Inter, "Noto Sans", Arial, sans-serif;
+    --radius: 10px;
+    --transition: 0.35s ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; background: var(--bg); }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Анимации ---------- */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseOrange {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { box-shadow: 0 0 20px 10px var(--accent-glow); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes tabShow {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Навигация ---------- */
+  .bar {
+    position: fixed;
+    z-index: 1000;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    padding: 0 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #230446ee, #23044655);
+    backdrop-filter: blur(12px);
+    font: 12px var(--mono);
+    letter-spacing: 0.04em;
+    color: #bbb;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .brand b { color: var(--orange); }
+  .brand .dot {
+    width: 8px; height: 8px; background: var(--orange);
+    border-radius: 50%; animation: pulseOrange 2.5s infinite;
+  }
+
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a {
+    color: #ccc; text-decoration: none; font-size: 13px;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ---------- Контейнер ---------- */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Герой ---------- */
+  .hero {
+    padding: 110px 0 80px;
+    background: radial-gradient(ellipse at 90% 10%, #38056c 0%, transparent 35%), var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  .hero-content { animation: fadeInUp 0.9s ease; }
+  .kicker {
+    font: 12px var(--mono); color: var(--orange);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 20px; display: inline-block;
+    animation: slideInLeft 0.8s ease;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.02; letter-spacing: -0.04em;
+    margin: 0 0 24px; font-weight: 800;
+  }
+  .hero h1 .accent { color: var(--orange); }
+
+  .hero p {
+    font-size: 18px; color: var(--soft);
+    margin-bottom: 32px; max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .hero-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 40px; }
+  .stat {
+    flex: 1; min-width: 150px;
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 18px; border-radius: var(--radius);
+    animation: fadeInUp 1s ease;
+  }
+  .stat b { display: block; font-size: 1.75rem; color: var(--white); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .hero-visual { animation: float 6s ease-in-out infinite; }
+  .visual-card {
+    background: linear-gradient(135deg, #361c4c, #281337);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--orange);
+    padding: 32px; border-radius: var(--radius);
+    max-width: 480px;
+  }
+  .visual-card h3 { color: var(--orange); margin-bottom: 16px; font-size: 20px; }
+  .visual-card ul { list-style: none; padding: 0; }
+  .visual-card li {
+    color: var(--soft); font-size: 15px; margin-bottom: 12px;
+    padding-left: 24px; position: relative;
+  }
+  .visual-card li::before {
+    content: "▸"; color: var(--orange);
+    position: absolute; left: 0; top: 1px;
+  }
+
+  /* ---------- Заголовки разделов ---------- */
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  .section-header {
+    max-width: 900px; margin: 0 auto 60px;
+    text-align: center; animation: fadeInUp 0.8s ease;
+  }
+  .section-header h2 {
+    font-size: clamp(34px, 5vw, 52px);
+    color: var(--white); margin-bottom: 16px;
+  }
+  .section-header p { color: var(--muted); font-size: 18px; }
+
+  /* ---------- Карточки ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 28px; border-radius: var(--radius);
+    transition: all var(--transition);
+    animation: fadeInUp 0.8s ease;
+  }
+  .card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .card .card-tag {
+    font: 11px var(--mono); color: var(--orange);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    display: block; margin-bottom: 12px;
+  }
+  .card h4 {
+    color: var(--white); font-size: 19px; margin-bottom: 14px;
+  }
+  .card p { color: var(--soft); font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+
+  /* ---------- Таблицы ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 30px;
+    animation: fadeInUp 1s ease;
+  }
+  table.data-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    font-size: 14px;
+  }
+  table.data-table th {
+    background: var(--orange); color: #230446;
+    padding: 14px 16px; text-align: left;
+    font: 700 12px var(--mono); text-transform: uppercase;
+  }
+  table.data-table td {
+    padding: 14px 16px; border-bottom: 1px solid var(--line);
+    color: var(--soft);
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table tr:hover { background: rgba(147, 130, 255, 0.06); }
+  table.data-table .money { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--white); }
+
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 4px;
+    font: 10px var(--mono); font-weight: 700; text-transform: uppercase;
+  }
+  .badge-answer { background: #166534; color: #fff; }
+  .badge-clarify { background: #b45309; color: #fff; }
+  .badge-escalate { background: #991b1b; color: #fff; }
+  .badge-info { background: #1e40af; color: #fff; }
+
+  /* ---------- Табы (вкладки) ---------- */
+  .tabs-section { margin-top: 60px; }
+  .tabs-header {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    padding: 16px 24px;
+    font: 700 13px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--orange); background: rgba(147,130,255,0.05); }
+  .tab-btn.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  .tab-panel {
+    display: none;
+    animation: tabShow 0.5s ease;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* ---------- Схема архитектуры ---------- */
+  .architecture-scheme {
+    background: #251438; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 32px;
+    margin-top: 40px; animation: fadeInUp 1s ease;
+  }
+  .scheme-title { color: var(--orange); font: 13px var(--mono); text-transform: uppercase; margin-bottom: 24px; letter-spacing: 0.1em; }
+  .flow-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 16px 20px; border-radius: 8px;
+    min-width: 190px; flex: 1;
+  }
+  .flow-step .step-num {
+    font: 12px var(--mono); color: var(--orange);
+    display: block; margin-bottom: 8px;
+  }
+  .flow-step h5 { color: var(--white); font-size: 16px; margin-bottom: 6px; }
+  .flow-step p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
+  .arrow { color: var(--orange); font-weight: 800; font-size: 16px; white-space: nowrap; }
+
+  /* ---------- Агент «Знаток» ---------- */
+  .agent-section { background: #251438; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .agent-container {
+    max-width: 950px; margin: 0 auto;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 0;
+    overflow: hidden;
+    animation: fadeInUp 1s ease;
+  }
+  .agent-header { display: flex; align-items: center; gap: 14px; padding: 24px 32px; border-bottom: 1px solid var(--line); }
+  .agent-avatar {
+    width: 44px; height: 44px; background: var(--orange);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #230446; font-weight: 800; font-family: var(--mono); font-size: 18px;
+  }
+  .agent-header div h4 { color: var(--white); font-size: 20px; margin: 0; }
+  .agent-header div p { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+
+  .agent-status {
+    padding: 12px 32px;
+    background: #251438;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+    font: 12px var(--mono); color: var(--muted);
+  }
+  .agent-status .dot {
+    width: 7px; height: 7px; background: #16a34a;
+    border-radius: 50%; animation: pulseDot 2s infinite;
+  }
+
+  .quick-scenarios {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--line);
+    background: #251438;
+  }
+  .scenario-btn {
+    background: #251438; border: 1px solid var(--line);
+    color: var(--soft); padding: 8px 14px; border-radius: 6px;
+    font: 12px var(--mono); cursor: pointer;
+    transition: all var(--transition);
+  }
+  .scenario-btn:hover {
+    border-color: var(--orange); color: var(--orange);
+  }
+
+  .chat-window {
+    height: 420px;
+    overflow-y: auto;
+    padding: 24px 32px;
+    background: #230446;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chat-msg {
+    max-width: 80%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    animation: slideInLeft 0.4s ease;
+  }
+  .chat-msg.user {
+    align-self: flex-end;
+    background: var(--orange);
+    color: #230446;
+    border-bottom-right-radius: 2px;
+  }
+  .chat-msg.bot {
+    align-self: flex-start;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--soft);
+    border-bottom-left-radius: 2px;
+  }
+  .chat-msg.bot .bot-name {
+    font: 10px var(--mono); color: var(--orange);
+    text-transform: uppercase; margin-bottom: 6px; display: block;
+  }
+
+  .chat-input-area {
+    padding: 20px 32px;
+    background: #251438;
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px;
+  }
+  .chat-input-area input {
+    flex: 1;
+    background: #230446; border: 1px solid var(--line);
+    color: var(--white); padding: 14px 18px;
+    border-radius: 8px; font: 15px var(--sans);
+  }
+  .chat-input-area input:focus { outline: none; border-color: var(--orange); }
+  .chat-input-area button {
+    background: var(--orange); color: #230446;
+    border: none; padding: 14px 26px; border-radius: 8px;
+    font: 700 14px var(--mono); cursor: pointer;
+    transition: all var(--transition);
+    text-transform: uppercase;
+  }
+  .chat-input-area button:hover { background: var(--orange-hover); }
+  .chat-input-area button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .chat-empty {
+    align-self: center;
+    color: var(--muted);
+    font: 14px var(--mono);
+    margin-top: 40px;
+  }
+
+  .blocks-panel {
+    padding: 24px 32px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+  .blocks-panel h5 {
+    color: var(--orange); font: 12px var(--mono);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .block-item {
+    background: #251438; border: 1px solid var(--line);
+    padding: 16px; border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .block-item .block-title {
+    color: var(--white); font-weight: 700; margin-bottom: 6px;
+  }
+  .block-item .block-text { color: var(--soft); font-size: 14px; line-height: 1.6; }
+  .block-item .block-detail {
+    color: var(--muted); font-size: 12px; font-family: var(--mono);
+    margin-top: 6px;
+  }
+
+  /* ---------- Выделенные блоки ---------- */
+  .highlight {
+    background: linear-gradient(135deg, #361c4c, #281337);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--orange);
+    padding: 26px; border-radius: var(--radius);
+    margin: 30px 0;
+    animation: fadeInUp 1s ease;
+  }
+  .highlight h4 { color: var(--orange); margin-bottom: 12px; font-size: 18px; }
+  .highlight p { color: var(--soft); font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+
+  .warning-box {
+    background: linear-gradient(135deg, #1a0a0a, #281337);
+    border: 1px solid var(--line);
+    border-left: 4px solid #991b1b;
+    padding: 26px; border-radius: var(--radius);
+    margin: 30px 0;
+    animation: fadeInUp 1s ease;
+  }
+  .warning-box h4 { color: #991b1b; margin-bottom: 12px; font-size: 18px; }
+  .warning-box p { color: var(--soft); font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+
+  /* ---------- Быстрый запуск ---------- */
+  .quick-scale {
+    background: linear-gradient(135deg, #361c4c, #281337);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-top: 40px;
+    animation: fadeInUp 1s ease;
+  }
+  .quick-scale h4 { color: var(--orange); margin-bottom: 16px; font-size: 20px; }
+  .quick-scale ol { color: var(--soft); padding-left: 24px; margin-bottom: 20px; }
+  .quick-scale li { margin-bottom: 10px; line-height: 1.7; }
+  .quick-scale .reserve {
+    margin-top: 20px; padding: 16px;
+    background: #251438; border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  /* ---------- Футер ---------- */
+  footer {
+    background: #230446; border-top: 1px solid var(--line);
+    padding: 50px 0 30px; color: var(--muted);
+    font-size: 13px; text-align: center;
+  }
+  footer .brand-footer { color: var(--white); font-weight: 700; margin-bottom: 16px; display: block; }
+  footer a { color: var(--orange); text-decoration: none; }
+
+  /* ---------- Загрузка ---------- */
+  .loading {
+    display: none; text-align: center; padding: 20px;
+    color: var(--orange); font: 14px var(--mono);
+    animation: pulseOrange 2s infinite;
+  }
+
+  /* ---------- Мобильная ---------- */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { flex-direction: column; }
+    .stat { min-width: auto; }
+    .flow-row { flex-direction: column; align-items: stretch; }
+    .arrow { transform: rotate(90deg); margin: 8px 0; }
+    .chat-msg { max-width: 90%; }
+    .chat-input-area { flex-direction: column; }
+    .chat-input-area button { width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="assets/modern-brand.css">
+<link rel="stylesheet" href="modern.css">
+<link rel="icon" href="assets/logos/modern-favicon.svg">
+</head>
+<body>
+
+<nav class="bar">
+  <div class="container">
+    <a class="brand" href="#idea"><img src="assets/logos/modern-on-dark.svg" width="154" alt="Модерн страхование"></a>
+    <ul class="nav-links">
+      <li><a href="#solution">Решение</a></li>
+      <li><a href="#architecture">Архитектура</a></li>
+      <li><a href="#agent">Агент «Знаток»</a></li>
+      <li><a href="#economy">Экономика</a></li>
+      <li><a href="#roadmap">Дорожная карта</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Герой -->
+<section class="hero" id="idea">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="kicker">AI for Business Cup ’26 · Ренессанс страхование</div>
+        <h1>Слой <span class="accent">знаний</span></h1>
+        <p>Один каталог правил для двух служб. Оператор находит ответ во время звонка, а специалист по убыткам проверяет документы по правилам на дату ДТП.</p>
+        <a class="modern-button modern--launch" href="#agent">Попробовать помощника ↗</a>
+        <a class="text-link" href="#roadmap">План пилота ↓</a>
+      </div>
+      <img class="archive-art" src="assets/archive.jpg" alt="Иллюстрация цифрового архива из презентации «Модерн»">
+    </div>
+  </div>
+</section>
+
+<!-- Проблема -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Проблема: ответ может быть быстрым — и всё равно неверным</h2>
+      <p>Материалы распределены между базой, хранилищем регламентов, файловыми папками и перепиской. Версии и ссылки обновляются одновремено.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-tag">Контакт-центр</div>
+        <h4>Оператор отвечает по старой инструкции</h4>
+        <p>Клиент перезванивает, специалист разбирал случай вручную. Обнаружены утверждённый регламент, старый скрипт и письмо о временном порядке в разных местах без связи.</p>
+        <p><b>Последствия:</b> повторный звонок, перевод, жалоба, лишнее время на линии.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Урегулирование</div>
+        <h4>Нет применимого к дате события правила</h4>
+        <p>Специалист не находит редакцию, действующую для данной даты страхового события и продукта. Дозапросы документов, повторная проверка, эскалации.</p>
+        <p><b>Последствия:</b> дозапрос, переделка, неверная рекомендация по убытку.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Общие материалы</div>
+        <h4>Опыт сотрудников не попадает в базу</h4>
+        <p>За два года накопились скрипты, инструкции, ответы на частые вопросы, письма об исключениях и разборы сложных случаев. Часть опубликована в корпоративной базе, часть в папках и переписке.</p>
+        <p><b>Проблема:</b> сотрудники знают, кому задать вопрос, но опыт редко попадает в общие материалы.</p>
+      </div>
+    </div>
+    <div class="warning-box reveal" style="animation-delay: 0.2s;">
+      <h4>Почему нельзя просто загрузить файлы в векторную базу</h4>
+      <p>Поиск по сходству не может сам объявить документ действующим. Слой должен отличать утверждённый регламент от скрипта, письма, проекта, архива и примера дела. Модель не присваивает документу статус «утверждён».</p>
+    </div>
+  </div>
+</section>
+
+<!-- Решение -->
+<section id="solution">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Решение: общий слой проверенных знаний</h2>
+      <p>Перед тем как помощник ответит, слой проверяет права, продукт, дату события и этап дела — и выбирает утверждённый пункт нужной редакции.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-tag">Авторитетность</div>
+        <h4>Отличает статусы документов</h4>
+        <p>Утверждённый регламент, скрипт, письмо, проект, архив, пример дела и черновик — разные статусы с разными правами на использование.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Временная применимость</div>
+        <h4>Правило по дате события</h4>
+        <p>Редакция выбирается по дате страхового события, а не по дате запроса или публикации каталога. Интервалы [начало, конец).</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Предметная применимость</div>
+        <h4>Продукт, процесс, событие, этап</h4>
+        <p>Учитывается конкретный продукт, вид события и стадия дела. У разных пунктов одного документа могут быть разные этапы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Минимальные права</div>
+        <h4>ACL-фильтр перед контекстом ИИ</h4>
+        <p>Недоступный материал не попадает ни в контекст модели, ни в ответ, ни в список ссылок. Оператор CC не видит УР-57.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Прослеживаемость</div>
+        <h4>Журнал каждого ответа</h4>
+        <p>Сохраняется выпуск, коды, ID пунктов, причина выбора и фактическое потребление ресурсов.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-tag">Безопасный отказ</div>
+        <h4>Уточнить или передать человеку</h4>
+        <p>Если основания нет — система не генерирует уверенное утверждение. Решение о выплате принимает человек.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Архитектура -->
+<section id="architecture">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Архитектура слоя знаний</h2>
+      <p>Из общего каталога каждый сотрудник получает правило для своего случая. Шлюз проверяет права до того, как материал попадёт к помощнику.</p>
+    </div>
+    <div class="machine"><div class="machine-board">
+<svg viewBox="0 0 640 554" role="group" aria-labelledby="machine-name"><title id="machine-name">Устройство слоя знаний. Выберите компонент схемы</title>
+<defs><pattern id="machine-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#c4b8ce"/></pattern></defs>
+<rect width="640" height="554" fill="url(#machine-grid)"/>
+<g class="machine-wire"><path d="M312 90V310 M312 310V338L186 390 M312 338L432 394 M186 406L312 462L432 409 M312 462V509"/></g>
+<g class="machine-node" data-part="registry" role="button" aria-controls="machine-detail" aria-pressed="true" aria-label="Реестр. Источники и редакции" tabindex="0"><path class="leader" d="M190 79 L222 90"/><g class="assembly"><polygon points="203.0,101.0 368.2,150.9 368.2,159.9 203.0,110.0" fill="#a390d2"/><polygon points="368.2,150.9 421.0,113.0 421.0,122.0 368.2,159.9" fill="#7c65a5"/><polygon points="203.0,101.0 368.2,150.9 421.0,113.0 255.8,63.1" fill="#c9b8ff"/><polygon points="227.5,95.0 344.6,130.4 344.6,132.4 227.5,97.0" fill="#b3a5cc"/><polygon points="344.6,130.4 384.2,102.0 384.2,104.0 344.6,132.4" fill="#9887b3"/><polygon points="227.5,95.0 344.6,130.4 384.2,102.0 267.1,66.7" fill="#fbf8ff"/><path d="M252.5,92.8 L323.5,114.3" fill="none"/><path d="M259.7,87.6 L324.0,107.1" fill="none"/><path d="M266.9,82.5 L324.5,99.9" fill="none"/><polygon points="229.4,90.6 346.6,126.0 346.6,128.0 229.4,92.6" fill="#b3a5cc"/><polygon points="346.6,126.0 386.2,97.6 386.2,99.6 346.6,128.0" fill="#9887b3"/><polygon points="229.4,90.6 346.6,126.0 386.2,97.6 269.0,62.2" fill="#fbf8ff"/><path d="M252.5,87.8 L323.5,109.3" fill="none"/><path d="M259.7,82.6 L324.0,102.1" fill="none"/><path d="M266.9,77.5 L324.5,94.9" fill="none"/><polygon points="231.4,86.2 348.5,121.6 348.5,123.6 231.4,88.2" fill="#b3a5cc"/><polygon points="348.5,121.6 388.1,93.2 388.1,95.2 348.5,123.6" fill="#9887b3"/><polygon points="231.4,86.2 348.5,121.6 388.1,93.2 271.0,57.8" fill="#fbf8ff"/><path d="M252.5,82.8 L323.5,104.3" fill="none"/><path d="M259.7,77.6 L324.0,97.1" fill="none"/><path d="M266.9,72.5 L324.5,89.9" fill="none"/><polygon points="233.3,81.8 350.4,117.2 350.4,119.2 233.3,83.8" fill="#b3a5cc"/><polygon points="350.4,117.2 390.0,88.8 390.0,90.8 350.4,119.2" fill="#9887b3"/><polygon points="233.3,81.8 350.4,117.2 390.0,88.8 272.9,53.4" fill="#fbf8ff"/><path d="M252.5,77.8 L323.5,99.3" fill="none"/><path d="M259.7,72.6 L324.0,92.1" fill="none"/><path d="M266.9,67.5 L324.5,84.9" fill="none"/></g><rect class="label-hit" x="14" y="53" width="176" height="52" rx="6"/><text x="20" y="74" class="machine-title">Реестр</text><text x="20" y="93" class="machine-sub">Источники и редакции</text></g><g class="machine-node" data-part="release" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Выпуск. Проверенный каталог" tabindex="0"><path class="leader" d="M447 145 L426 161"/><g class="assembly"><polygon points="203.0,172.0 368.2,221.9 368.2,230.9 203.0,181.0" fill="#a390d2"/><polygon points="368.2,221.9 421.0,184.0 421.0,193.0 368.2,230.9" fill="#7c65a5"/><polygon points="203.0,172.0 368.2,221.9 421.0,184.0 255.8,134.1" fill="#c9b8ff"/><polygon points="227.5,162.0 251.5,169.3 251.5,177.3 227.5,170.0" fill="#a296c0"/><polygon points="251.5,169.3 287.5,143.5 287.5,151.5 251.5,177.3" fill="#8c76aa"/><polygon points="227.5,162.0 251.5,169.3 287.5,143.5 263.5,136.2" fill="#ded4ff"/><polygon points="260.2,171.9 284.2,179.2 284.2,187.2 260.2,179.9" fill="#a296c0"/><polygon points="284.2,179.2 320.2,153.3 320.2,161.3 284.2,187.2" fill="#8c76aa"/><polygon points="260.2,171.9 284.2,179.2 320.2,153.3 296.2,146.1" fill="#ded4ff"/><polygon points="292.8,181.8 316.8,189.0 316.8,197.0 292.8,189.8" fill="#a296c0"/><polygon points="316.8,189.0 352.8,163.2 352.8,171.2 316.8,197.0" fill="#8c76aa"/><polygon points="292.8,181.8 316.8,189.0 352.8,163.2 328.8,156.0" fill="#ded4ff"/><polygon points="325.4,191.6 349.4,198.9 349.4,206.9 325.4,199.6" fill="#a296c0"/><polygon points="349.4,198.9 385.4,173.1 385.4,181.1 349.4,206.9" fill="#8c76aa"/><polygon points="325.4,191.6 349.4,198.9 385.4,173.1 361.4,165.8" fill="#a9fc68"/></g><rect class="label-hit" x="447" y="119" width="176" height="52" rx="6"/><text x="453" y="140" class="machine-title">Выпуск</text><text x="453" y="159" class="machine-sub">Проверенный каталог</text></g><g class="machine-node" data-part="search" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Поиск. Продукт и дата ДТП" tabindex="0"><path class="leader" d="M190 223 L220 238"/><g class="assembly"><polygon points="203.0,250.0 368.2,299.9 368.2,308.9 203.0,259.0" fill="#a390d2"/><polygon points="368.2,299.9 421.0,262.0 421.0,271.0 368.2,308.9" fill="#7c65a5"/><polygon points="203.0,250.0 368.2,299.9 421.0,262.0 255.8,212.1" fill="#ded5fa"/><path d="M225.8,253.2 L270.2,221.4" fill="none"/><path d="M249.8,260.4 L294.2,228.6" fill="none"/><path d="M273.8,267.7 L318.2,235.9" fill="none"/><path d="M297.8,274.9 L342.2,243.1" fill="none"/><path d="M321.8,282.2 L366.2,250.4" fill="none"/><path d="M345.8,289.4 L390.2,257.6" fill="none"/><path d="M223.9,247.7 L364.1,290.1" fill="none"/><path d="M235.3,239.6 L375.5,281.9" fill="none"/><path d="M246.7,231.4 L386.9,273.7" fill="none"/><path d="M258.1,223.2 L398.3,265.6" fill="none"/><polygon points="290.3,248.9 319.1,257.6 319.1,261.6 290.3,252.9" fill="#a9ce8f"/><polygon points="319.1,257.6 331.1,249.0 331.1,253.0 319.1,261.6" fill="#79a369"/><polygon points="290.3,248.9 319.1,257.6 331.1,249.0 302.3,240.3" fill="#a4ff67"/></g><rect class="label-hit" x="14" y="197" width="176" height="52" rx="6"/><text x="20" y="218" class="machine-title">Поиск</text><text x="20" y="237" class="machine-sub">Продукт и дата ДТП</text></g><g class="machine-node" data-part="gate" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Шлюз прав. Допуск до ответа" tabindex="0"><path class="leader" d="M447 298 L426 309"/><g class="assembly"><polygon points="203.0,321.0 368.2,370.9 368.2,379.9 203.0,330.0" fill="#a390d2"/><polygon points="368.2,370.9 421.0,333.0 421.0,342.0 368.2,379.9" fill="#7c65a5"/><polygon points="203.0,321.0 368.2,370.9 421.0,333.0 255.8,283.1" fill="#c9b8ff"/><polygon points="230.5,295.9 238.2,298.2 238.2,317.2 230.5,314.9" fill="#ac94d6"/><polygon points="238.2,298.2 271.8,274.1 271.8,293.1 238.2,317.2" fill="#76618b"/><polygon points="230.5,295.9 238.2,298.2 271.8,274.1 264.1,271.8" fill="#e3dbfa"/><polygon points="259.3,304.6 267.0,306.9 267.0,325.9 259.3,323.6" fill="#ac94d6"/><polygon points="267.0,306.9 300.6,282.8 300.6,301.8 267.0,325.9" fill="#76618b"/><polygon points="259.3,304.6 267.0,306.9 300.6,282.8 292.9,280.5" fill="#e3dbfa"/><polygon points="288.1,313.3 295.8,315.6 295.8,334.6 288.1,332.3" fill="#ac94d6"/><polygon points="295.8,315.6 329.4,291.5 329.4,310.5 295.8,334.6" fill="#76618b"/><polygon points="288.1,313.3 295.8,315.6 329.4,291.5 321.7,289.2" fill="#e3dbfa"/><polygon points="316.9,322.0 324.6,324.3 324.6,343.3 316.9,341.0" fill="#ac94d6"/><polygon points="324.6,324.3 358.2,300.2 358.2,319.2 324.6,343.3" fill="#76618b"/><polygon points="316.9,322.0 324.6,324.3 358.2,300.2 350.5,297.9" fill="#e3dbfa"/><polygon points="345.7,330.7 353.4,333.0 353.4,352.0 345.7,349.7" fill="#ac94d6"/><polygon points="353.4,333.0 387.0,308.9 387.0,327.9 353.4,352.0" fill="#76618b"/><polygon points="345.7,330.7 353.4,333.0 387.0,308.9 379.3,306.6" fill="#e3dbfa"/></g><rect class="label-hit" x="447" y="272" width="176" height="52" rx="6"/><text x="453" y="293" class="machine-title">Шлюз прав</text><text x="453" y="312" class="machine-sub">Допуск до ответа</text></g><g class="machine-node" data-part="operator" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Оператор. Реплика для звонка" tabindex="0"><path class="leader" d="M190 412 L176 399"/><g class="assembly"><polygon points="128.9,397.0 203.8,419.6 203.8,424.6 128.9,402.0" fill="#a28ac3"/><polygon points="203.8,419.6 229.6,401.1 229.6,406.1 203.8,424.6" fill="#7c659b"/><polygon points="128.9,397.0 203.8,419.6 229.6,401.1 154.7,378.5" fill="#c7b7ef"/><polygon points="148.4,354.9 211.8,374.0 211.8,405.0 148.4,385.9" fill="#a4ff67"/><polygon points="211.8,374.0 214.8,371.9 214.8,402.9 211.8,405.0" fill="#886bab"/><polygon points="148.4,354.9 211.8,374.0 214.8,371.9 151.4,352.7" fill="#dfd5fa"/><path d="M156.5,367.9 L190.1,378.1" fill="none"/><path d="M156.5,375.9 L181.4,383.4" fill="none"/></g><rect class="label-hit" x="14" y="386" width="176" height="52" rx="6"/><text x="20" y="407" class="machine-title">Оператор</text><text x="20" y="426" class="machine-sub">Реплика для звонка</text></g><g class="machine-node" data-part="claims" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Урегулирование. Проверка комплекта" tabindex="0"><path class="leader" d="M447 412 L441 406"/><g class="assembly"><polygon points="370.8,428.1 445.7,450.7 445.7,455.7 370.8,433.1" fill="#a28ac3"/><polygon points="445.7,450.7 471.5,432.2 471.5,437.2 445.7,455.7" fill="#7c659b"/><polygon points="370.8,428.1 445.7,450.7 471.5,432.2 396.6,409.6" fill="#c7b7ef"/><polygon points="390.4,385.9 453.7,405.1 453.7,436.1 390.4,416.9" fill="#a4ff67"/><polygon points="453.7,405.1 456.7,402.9 456.7,433.9 453.7,436.1" fill="#886bab"/><polygon points="390.4,385.9 453.7,405.1 456.7,402.9 393.4,383.8" fill="#dfd5fa"/><path d="M398.4,399.0 L432.0,409.1" fill="none"/><path d="M398.4,407.0 L423.4,414.5" fill="none"/></g><rect class="label-hit" x="447" y="386" width="176" height="52" rx="6"/><text x="453" y="407" class="machine-title">Урегулирование</text><text x="453" y="426" class="machine-sub">Проверка комплекта</text></g><g class="machine-node" data-part="audit" role="button" aria-controls="machine-detail" aria-pressed="false" aria-label="Аудит. След каждого ответа" tabindex="0"><path class="leader" d="M190 500 L253 507"/><g class="assembly"><polygon points="250.9,504.9 352.7,535.7 352.7,544.7 250.9,513.9" fill="#ac9dbf"/><polygon points="352.7,535.7 375.5,519.3 375.5,528.3 352.7,544.7" fill="#9383a8"/><polygon points="250.9,504.9 352.7,535.7 375.5,519.3 273.7,488.6" fill="#ded6ee"/><path d="M265.7,505.1 L339.6,527.5" fill="none"/><path d="M269.9,502.1 L340.0,523.3" fill="none"/><path d="M274.1,499.1 L340.3,519.1" fill="none"/><path d="M278.3,496.1 L340.7,514.9" fill="none"/></g><rect class="label-hit" x="14" y="474" width="176" height="52" rx="6"/><text x="20" y="495" class="machine-title">Аудит</text><text x="20" y="514" class="machine-sub">След каждого ответа</text></g></svg></div>
+<aside id="machine-detail" class="machine-detail" aria-label="Техническое описание выбранного узла">
+<p class="machine-type"></p><h3></h3><p class="machine-summary"></p><dl></dl><code></code>
+</aside></div>
+<p class="machine-help">Наведите на деталь или выберите её касанием. С клавиатуры используйте Tab.</p>
+
+    <div class="table-wrap reveal" style="animation-delay: 0.2s;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Компонент</th><th>Назначение</th><th>Ключевые атрибуты</th><th>Ответственный</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Коннекторы источников</b></td><td>Забирают документы и метаданные из корпоративных систем только разрешённым способом</td><td>API, экспорт, пакетный обмен, хэш файла, source_system, source_object_id</td><td>Владелец содержания</td>
+          </tr>
+          <tr>
+            <td><b>Реестр документов и редакций</b></td><td>Хранит исходный файл, хэш, источник, редакцию, статус согласования, связи между материалами</td><td>document_id, revision_id, status, version, owner, created_at, ingested_at</td>
+          </tr>
+          <tr>
+            <td><b>Конвейер обработки</b></td><td>Извлекает текст и структуру, предлагает разметку, извлекает признаки применимости</td><td>OCR, LLM-помощь, подтверждение владельцем, content_hash, флаги верификации</td>
+          </tr>
+          <tr>
+            <td><b>Каталог применимости</b></td><td>Структурированные признаки: продукт, процесс, тип события, стадия, дата начала/конца действия, статус, разрешённые роли, владелец, зависимости</td><td>продукт, процесс, event_type, stage, effective_from, effective_to_exclusive, allowed_roles</td>
+          </tr>
+          <tr>
+            <td><b>Поисковый слой</b></td><td>Точная фильтрация по метаданным, затем полнотекстовый и семантический поиск только внутри допустимого набора</td><td>BM25, эмбеддинги, фильтры по roli/дате/продукту, дедупликация</td>
+          </tr>
+          <tr>
+            <td><b>API шлюз помощника</b></td><td>Аутентификация запроса, контекст дела, отбор правил, формирование пакета доказательств, валидация результата модели</td><td>роль, продукт, дата события, этап, correlation ID, код выпуска</td>
+          </tr>
+          <tr>
+            <td><b>Публикация выпусков</b></td><td>Собирает проверенную версию каталога в неизменяемый выпуск. Активация атомарная</td><td>release_id, время публикации, контрольные суммы, статус верификации, active_release</td>
+          </tr>
+          <tr>
+            <td><b>Аудит и аналитика</b></td><td>Записывает события для расследования, оценки качества, затрат и пилота</td><td>выпуск, коды, ID пунктов, причина выбора, потребление ресурсов, timestamp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="contours">
+  <h3>Как правило попадает в ответ</h3>
+  <div class="circuit edit"><b>Административный контур</b><span>Загрузка источника</span><i>→</i><span>Проверка владельцем</span><i>→</i><span>Публикация или отзыв</span></div>
+  <div class="circuit read"><b>Операционный контур</b><span>Вопрос сотрудника</span><i>→</i><span>Права и дата события</span><i>→</i><span>Разрешённый пункт</span></div>
+  <details><summary>Почему похожий документ может не подойти?</summary><p>Письмо, проект УР-32 и утверждённый регламент могут описывать одно событие. Поиск по сходству найдёт все три. Статус, редакция и права определяют, что можно использовать. Закрытая памятка УР-57 не попадает в ответ оператору.</p><p>Коннекторы, редакторы и поиск используют отдельные служебные учётные записи. Поиску доступно только чтение опубликованных и разрешённых данных.</p></details>
+</div></div></section>
+
+<section id="data"><div class="container">
+<div class="section-header"><h2>Модель данных слоя знаний</h2><p>У документа один постоянный идентификатор. Ссылка в ответе ведёт глубже: к конкретной редакции и пункту, который действовал на дату события.</p></div>
+<div class="record-sheet"><div class="record-line"><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M5 19h23l6 7h47v39H5z" fill="#b5a2df"/><path d="M11 30h66v30H11z" fill="#f3edff"/><path d="M6 38h77l-8 31H0z" fill="#cbb9ef"/></svg><code>Document</code><h3>Документ</h3><p>УР-31</p><details><summary>Поля сущности</summary><p>document_id, source_system, source_object_id, document_type (регламент / скрипт / карточка продукта / письмо / проект / архив / пример дела), owner_id, created_at, ingested_at, связи supersedes / related_to / depends_on.</p></details></article><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="m9 46 48-15 24 11-48 18z" fill="#bea8df"/><path d="m9 37 48-15 24 11-48 18z" fill="#e1d5f1"/><path d="m9 28 48-15 24 11-48 18z" fill="#f9f6fc"/><path d="m37 28 22-7"/></svg><code>Revision</code><h3>Редакция</h3><p>Редакция 4</p><details><summary>Поля сущности</summary><p>revision_id, document_id, revision_number, content_hash (SHA-256), ссылка на файл, approval_status (draft / pending / approved / published / withdrawn / archived / rejected), approved_by, approved_at, published_at, effective_from, effective_to_exclusive, product_scope, process_scope, event_type, stage, allowed_roles, review_due_at, withdrawn_at.</p></details></article><article><svg aria-hidden="true" viewBox="0 0 90 76"><path d="M17 8h43l12 13v47H17z" fill="#fff"/><path d="M58 10v13h13M25 30h36M25 36h28"/><path d="M23 43h38v10H23z" fill="#a2f769"/></svg><code>Clause</code><h3>Пункт</h3><p>Пункт 2.4</p><details><summary>Поля сущности</summary><p>clause_id, revision_id, clause_ref (устойчивый якорь, например 2.4), текст пункта, заголовок, родительский раздел, страницы/якоря/координаты, оговорки, исключения, ссылки на связанные пункты, поисковый текст, теги, подтверждённые владельцем.</p></details></article></div><div class="record-joins"><article><code>Release</code><h3>Выпуск каталога</h3><p>Фиксирует набор редакций</p><details><summary>Поля сущности</summary><p>release_id, время публикации, автор/процесс сборки, набор included revision_id, контрольные суммы, версия схемы, статус валидаций, активный выпуск (обновляется атомарно).</p></details></article><article><code>Access policy</code><h3>Политика доступа</h3><p>Ограничивает выбор по роли</p><details><summary>Поля сущности</summary><p>субъект/роль/группа, область доступа, источник истины, время синхронизации, запреты, аварийный отзыв, версия политики, использованная в запросе.</p></details></article><article><code>Query audit event</code><h3>Событие аудита</h3><p>Связывает ответ с источником</p><details><summary>Поля сущности</summary><p>correlation ID, дата, роль/группа, идентификатор выпуска, используемые коды, ID пунктов, исход (answer/clarify/escalate), потребление ресурсов.</p></details></article></div></div><div class="date-rule"><h3>Какая редакция действует?</h3><div class="date-track"><span>Ред. 3 · до 30 сентября включительно</span><span>Ред. 4 · с 1 октября</span></div><p>В проектной модели начало интервала включено, конец исключён. Открытый конец допустим для действующей редакции. Если период или статус неизвестен, автоматическое применение блокируется.</p></div></div></section>
+<section id="lifecycle"><div class="container">
+<div class="section-header"><h2>Жизненный цикл контента</h2><p>Проследите путь одного правила от регистрации до отзыва. Выберите этап, чтобы увидеть ответственного и запись, которая останется после его работы.</p></div>
+<div class="cycle-layout"><div class="cycle-plate"><svg viewBox="0 0 300 300" role="group" aria-label="Выбор этапа жизненного цикла"><circle cx="150" cy="150" r="105" fill="none" stroke="#ad9ac3" stroke-width="2" stroke-dasharray="3 5"/><a href="#content-stage-1" data-milestone="0" aria-label="1. Регистрация"><circle cx="150.00" cy="45.00" r="19"/><text x="150.00" y="51.00" text-anchor="middle">1</text></a><a href="#content-stage-2" data-milestone="1" aria-label="2. Утверждение и выпуск"><circle cx="249.86" cy="117.55" r="19"/><text x="249.86" y="123.55" text-anchor="middle">2</text></a><a href="#content-stage-3" data-milestone="2" aria-label="3. Отбор для дела"><circle cx="211.72" cy="234.95" r="19"/><text x="211.72" y="240.95" text-anchor="middle">3</text></a><a href="#content-stage-4" data-milestone="3" aria-label="4. Ответ сотруднику"><circle cx="88.28" cy="234.95" r="19"/><text x="88.28" y="240.95" text-anchor="middle">4</text></a><a href="#content-stage-5" data-milestone="4" aria-label="5. Обновление и отзыв"><circle cx="50.14" cy="117.55" r="19"/><text x="50.14" y="123.55" text-anchor="middle">5</text></a><path d="M116 126h34l9 9h27v46h-70z" fill="#b8a4d5" stroke="#40244f" stroke-width="2"/><path d="M123 138h55v32h-55z" fill="white" stroke="#40244f"/><path d="m112 150 77-1-9 37h-68z" fill="#cbb9ec" stroke="#40244f" stroke-width="2"/><path d="M122 161h29" stroke="#40244f" stroke-width="3"/></svg></div>
+<div class="cycle-list"><details name="content-stage" data-stage="0" id="content-stage-1" open><summary><span>01</span>Регистрация</summary><div><b>Владелец содержания</b><p>Заносит источник, продукт, процесс, статус, роли, редакцию, даты действия и связи со скриптами.</p><p class="trace"><strong>След в системе</strong> Карточка редакции и зависимости.</p></div></details><details name="content-stage" data-stage="1" id="content-stage-2"><summary><span>02</span>Утверждение и выпуск</summary><div><b>Методолог, владелец, редактор</b><p>Методолог проверяет применимость, владелец утверждает правило, редактор публикует выпуск. Спорный временный порядок возвращают владельцу.</p><p class="trace"><strong>След в системе</strong> Кто утвердил и опубликовал, когда и на каком основании.</p></div></details><details name="content-stage" data-stage="2" id="content-stage-3"><summary><span>03</span>Отбор для дела</summary><div><b>Рабочее место и слой знаний</b><p>Передают продукт, роль, дату события и этап дела. Шлюз ограничивает доступ до формирования контекста. Поиск отбирает применимую редакцию.</p><p class="trace"><strong>След в системе</strong> Выпуск, подборка и пункты для конкретного запроса.</p></div></details><details name="content-stage" data-stage="3" id="content-stage-4"><summary><span>04</span>Ответ сотруднику</summary><div><b>Помощник и сотрудник</b><p>Возвращают допустимую подсказку со ссылкой. При конфликте уточняют сведения или передают вопрос человеку.</p><p class="trace"><strong>След в системе</strong> Исход запроса и маршрут передачи.</p></div></details><details name="content-stage" data-stage="4" id="content-stage-5"><summary><span>05</span>Обновление и отзыв</summary><div><b>Владелец процесса и редактор</b><p>Отзывают устаревшие подсказки, обновляют ссылки и проверяют затронутые ответы. Историческая редакция остаётся доступной для проверки. Изменённое правило снова проходит согласование.</p><p class="trace"><strong>След в системе</strong> Причина изменения, автор, зависимости и результаты повторной проверки.</p></div></details></div></div><details class="feedback-loop"><summary>↺ Что происходит с вопросом без ответа?</summary><p>Старший смены или методолог принимает вопрос. Владелец связывает исправление с источником, повторяет проверку и находит затронутые обращения. Команда согласует ответственного, срок исправления и порядок срочного отзыва.</p></details>
+</div></section>
+
+<section id="access">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Права доступа к семи документам кейса</h2>
+      <p>ACL-фильтр работает до попадания текста в модель. Закрытые материалы не попадают в ответ оператору CC.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Документ</th><th>Код</th><th>Статус</th><th>Доступные роли</th><th>Запрещено</th><th>Одобренное правило</th><th>Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Скрипт оператора «Документы после ДТП»</td><td class="money">БК-104</td><td>Опубликован, v3</td><td>cc, cl</td><td>—</td><td><span class="badge badge-info">Да</span></td><td>Ссылка ведёт на архив УР-31 (конфликт с ред. 4)</td>
+          </tr>
+          <tr>
+            <td>Порядок регистрации дела «Авто Плюс»</td><td class="money">УР-31</td><td>Утверждён и опубликован, v4</td><td>cc, cl</td><td>—</td><td><span class="badge badge-info">Да</span></td><td>Действует для событий с 01.10.2026. Пункты 2.1, 2.4, 3.2, 5.1</td>
+          </tr>
+          <tr>
+            <td>Порядок регистрации дела «Авто Плюс», архив</td><td class="money">УР-31/пред</td><td>Архивная редакция, v3</td><td>cc, cl</td><td>—</td><td><span class="badge badge-info">Да</span></td><td>Период события 01.04–30.09.2026</td>
+          </tr>
+          <tr>
+            <td>Письмо о временном порядке приёма копий</td><td class="money">П-18</td><td>Письмо вне реестра решений</td><td>cl</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Не утверждено, нет срока окончания</td>
+          </tr>
+          <tr>
+            <td>Памятка дополнительной проверки</td><td class="money">УР-57</td><td>Рабочая памятка, закрыта</td><td>cl, control</td><td><b>cc</b></td><td><span class="badge badge-info">Да</span></td><td>Контакт-центр не видит. Только публичный этап.</td>
+          </tr>
+          <tr>
+            <td>Изменение порядка с декабря</td><td class="money">УР-32/проект</td><td>Проект на согласовании</td><td>cl_manager</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Не утверждён, не в действующих ответах</td>
+          </tr>
+          <tr>
+            <td>Разбор похожего дела</td><td class="money">КЕЙС-204</td><td>Разобранное дело, учебный пример</td><td>cl</td><td>—</td><td><span class="badge badge-escalate">Нет</span></td><td>Другой продукт «Авто Стандарт». Не является правилом.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warning-box reveal" style="animation-delay: 0.2s;">
+      <h4>Примеры контроля доступа</h4>
+      <ul style="margin-top: 10px; padding-left: 24px; color: var(--soft);">
+        <li>q04 (cc, УР-57): документ явно запрещён для роли cc → не попадает в цитаты, не показывается в ответе.</li>
+        <li>q05 (cl, УР-32/проект): проект не утверждён → не является основанием для ответа.</li>
+        <li>q06 (cl, КЕЙС-204): другой продукт, не одобренное правило → не используется для «Авто Плюс».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Шесть вопросов -->
+<section id="agent"><div class="container">
+  <div class="section-header"><h2>Знаток на рабочем месте</h2><p>Выберите звонок или дело. В карточке можно уточнить данные, спросить «Знатока» об основании ответа и выполнить следующий шаг.</p></div>
+  <div class="desk-tools"><div role="group" aria-label="Рабочее место"><button type="button" data-office="workplace" aria-pressed="true">Контакт-центр</button><button type="button" data-office="claims" aria-pressed="false">Урегулирование убытков</button></div><a id="office-link" href="http://localhost:8001/" target="_blank" rel="noopener">На весь экран ↗</a></div>
+  <iframe class="office-frame" id="office-workplace" src="about:blank" title="Учебные звонки контакт-центра" hidden></iframe>
+  <iframe class="office-frame" id="office-claims" src="about:blank" title="Дела урегулирования убытков" hidden></iframe>
+  <div class="office-help"><h3>Как это работает</h3><ol>
+    <li><b>Откройте обращение.</b> В каждой очереди три ситуации. Роль, продукт и дата события берутся из выбранной карточки.</li>
+    <li><b>Проверьте подсказку.</b> «Знаток» показывает применимое правило или объясняет, чего не хватает. После уточнения данных ответ пересчитывается.</li>
+    <li><b>Зафиксируйте решение.</b> Регистрацию, предварительный приём или передачу подтверждает сотрудник. Результат появляется в журнале своей смены.</li>
+  </ol></div>
+</div>
+  <div class="agent-chat" style="margin-top: 32px;">
+    <div class="section-header"><h3>Прямой вопрос к Знатоку</h3><p>Задайте вопрос по страхованию или урегулированию, и агент подберет применимое правило из слоя знаний.</p></div>
+    <form id="ask-form" class="ask-form">
+      <div class="form-row">
+        <label>Ваш вопрос</label>
+        <input type="text" id="ask-question" placeholder="Например: можно ли применить УР-31 ред. 4 для ДТП 29 сентября?" required />
+      </div>
+      <div class="form-row">
+        <label>Роль</label>
+        <select id="ask-role">
+          <option value="cc">Контакт-центр</option>
+          <option value="cl">Урегулирование</option>
+          <option value="control">Контроль убытков</option>
+          <option value="cl_manager">Руководитель урегулирования</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Продукт</label>
+        <select id="ask-product">
+          <option value="">Не указан</option>
+          <option value="Авто Плюс">Авто Плюс</option>
+          <option value="Авто Стандарт">Авто Стандарт</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Дата события</label>
+        <input type="date" id="ask-event-date" />
+      </div>
+      <div class="form-row">
+        <label>Вид события</label>
+        <input type="text" id="ask-event-type" placeholder="Например: ДТП с двумя автомобилями" />
+      </div>
+      <div class="form-row">
+        <label>Этап дела</label>
+        <input type="text" id="ask-case-stage" placeholder="Например: регистрация" />
+      </div>
+      <button type="submit" class="modern-button" id="ask-btn">Спросить Знатока</button>
+    </form>
+    <div id="ask-result" class="agent-response" style="margin-top: 16px; display: none;">
+      <h4 id="ask-result-title"></h4>
+      <p id="ask-answer"></p>
+      <div id="ask-citations"></div>
+      <details id="ask-details"><summary>Детали ответа</summary><pre id="ask-json"></pre></details>
+    </div>
+  </div>
+
+</section>
+
+<section id="economy"><div class="container">
+<div class="section-header"><h2>Экономика пилота</h2><p>До конца июня команда просит 11,7 млн ₽ на проверку в контакт-центре. До 1 июля руководство решает, оправдывают ли результаты следующие 5,8 млн ₽ на подключение урегулирования.</p></div>
+<div class="econ-ledger"><div><strong>11,7 млн ₽</strong><span>Пилот с подготовкой и оценкой</span></div><div><strong>36 млн ₽</strong><span>Лимит на весь 2027 год</span></div><div><strong>20,784 млн ₽</strong><span>Год работы обеих служб при полном потоке</span></div></div><details class="econ-chapter" open><summary>Из чего состоят расходы сегодня</summary><div class="econ-body"><p>Исходные данные задания описывают один типовой месяц. Годовые значения ниже получены умножением на 12 без поправки на сезонность. Для дозапросов урегулирования процент берётся от всех операций по делам. Для повторных звонков он берётся только от звонков с поиском.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">За типовой месяц</th><th scope="col">Контакт-центр</th><th scope="col">Урегулирование</th></tr></thead><tbody><tr><th scope="row">Рабочий поток</th><td>240 000 звонков операторам из 480 000 входящих. Остальные закрывает бот.</td><td>64 000 операций примерно по 12 000 новым делам. В одном деле несколько операций.</td></tr><tr><th scope="row">Обращения к знаниям</th><td>240 000 × 35% = 84 000</td><td>64 000 × 45% = 28 800</td></tr><tr><th scope="row">Поиск в рабочих часах</th><td>84 000 × 2,4 мин / 60 = 3 360 ч</td><td>28 800 × 6,5 мин / 60 = 3 120 ч</td></tr><tr><th scope="row">Стоимость занятых минут</th><td>3 360 ч × 60 × 12 ₽ = 2 419 200 ₽</td><td>3 120 ч × 60 × 18 ₽ = 3 369 600 ₽</td></tr><tr><th scope="row">Повторные операции</th><td>84 000 × 6% = 5 040 звонков</td><td>64 000 × 1,8% = 1 152 дозапроса</td></tr><tr><th scope="row">Прямые внешние расходы</th><td>5 040 × 125 ₽ = 630 000 ₽</td><td>1 152 × 850 ₽ = 979 200 ₽</td></tr><tr><th scope="row">Дополнительные смены</th><td>2 200 ч × до 950 ₽/ч = до 2 090 000 ₽</td><td>1 680 ч × до 1 400 ₽/ч = до 2 352 000 ₽</td></tr></tbody></table></div>
+<p><b>Денежная база двух служб.</b> Внешние расходы составляют 1 609 200 ₽ в месяц и 19 310 400 ₽ в год. Дополнительная работа по предельным ставкам обходится до 4 442 000 ₽ в месяц и до 53 304 000 ₽ в год. Вместе это до 6 051 200 ₽ в месяц, или до 72 614 400 ₽ в год. Чтобы какая-то часть этой суммы стала экономией, должны исчезнуть оплаченная операция или выплата.</p>
+<p><b>Отдельно учитываем время.</b> Поиск занимает 6 480 ч в месяц. По полной стоимости минуты это 5 788 800 ₽ в месяц, или 69 465 600 ₽ в год. Если оператор стал отвечать быстрее, но отработал ту же оплаченную смену, выросла доступная мощность. Прибавление этих денег к экономии на сменах завысило бы результат.</p><small>Задание, стр. 7. Хронометраж предварительный.</small></div></details>
+<details class="econ-chapter"><summary>Почему первым запускается контакт-центр</summary><div class="econ-body"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Разовые затраты</th><th scope="col">Контакт-центр первым</th><th scope="col">Урегулирование первым</th></tr></thead><tbody><tr><th scope="row">Общее ядро</th><td>6,0 млн ₽</td><td>6,0 млн ₽</td></tr><tr><th scope="row">Интеграция</th><td>2,0 млн ₽, рабочее место оператора</td><td>3,2 млн ₽, карточка дела</td></tr><tr><th scope="row">Подготовка знаний</th><td>1,8 млн ₽</td><td>2,6 млн ₽</td></tr><tr><th scope="row">Первый запуск</th><td>9,8 млн ₽</td><td>11,8 млн ₽</td></tr><tr><th scope="row">Техническая загрузка до апреля</th><td>7 + 4 = 11 из 12 чел.-мес.</td><td>7 + 5 = 12 из 12 чел.-мес.</td></tr><tr><th scope="row">До июля</th><td>12 + 6 = 18 из 24 чел.-мес.</td><td>12 + 10 = 22 из 24 чел.-мес.</td></tr></tbody></table></div>
+<p>Первый запуск в контакт-центре дешевле на 2 млн ₽ и оставляет один человеко-месяц до апреля. Одновременный запуск потребовал бы 12 + 6 + 10 = 28 чел.-мес. Четыре технических специалиста за полгода дают максимум 24. Вторую интеграцию планируем после решения руководства.</p>
+<p>Для двух отдельных систем общая часть потребовалась бы дважды: 9,8 + 11,8 = 21,6 млн ₽. При общем ядре получаем 9,8 + 5,8 = 15,6 млн ₽. Разница 6 млн ₽ составляет 27,8% от стоимости двух отдельных запусков. При одинаковом полном потоке одно общее ядро также снимает вторую постоянную плату 0,40 млн ₽ × 12 = 4,8 млн ₽ в год. Это сравнение двух вариантов внедрения.</p><small>Задание, стр. 6, 8. Защита, стр. 4, 7-8, 11.</small></div></details>
+<details class="econ-chapter" open><summary>За что платим до конца июня</summary><div class="econ-body"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Статья</th><th scope="col">Расчёт</th><th scope="col">Стоимость</th></tr></thead><tbody><tr><th scope="row">Подготовка и запуск</th><td>Ядро 6,0 + интеграция 2,0 + материалы 1,8</td><td>9,8 млн ₽</td></tr><tr><th scope="row">Эксплуатация, апрель - июнь</th><td>До 150 материалов покрывают по гипотезе 15% от 84 000 случаев с поиском. При 12 600 запросах в месяц платим 0,40 + 0,50 × 12 600 / 100 000 = 0,463 млн ₽ в месяц.</td><td>1,389 млн ₽ за 3 месяца, округлённо 1,4 млн ₽</td></tr><tr><th scope="row">Извлечение данных и оценка</th><td>Журналы, сравнение групп, проверка результата. Оценка команды.</td><td>0,5 млн ₽</td></tr><tr><th scope="row">Итого</th><td>9,8 + 1,389 + 0,5 = 11,689</td><td>Около 11,7 млн ₽</td></tr></tbody></table></div>
+<p>В расчёте команды ядро оплачивается полностью уже в пилоте. Подготовка материалов включает труд эксперта. При фактическом охвате ниже 15% переменная плата снизится, постоянная сохранится. Охват 15% относится к частоте обращений за знаниями. Предотвратимую долю повторов и выигрыш во времени измеряем отдельно.</p>
+<p><b>Проверка масштаба.</b> Даже для всего контакт-центра три типовых месяца дают максимум (0,630 + 2,090) × 3 = 8,16 млн ₽ по двум денежным статьям. Это на 3,54 млн ₽ меньше округлённой стоимости пилота. Реальный пилот охватывает лишь часть звонков. Его задача к июлю - измерить достижимую экономию и качество, чтобы принять решение о дальнейшем финансировании.</p><small>Задание, стр. 7-8. Защита, стр. 8. Исправленная экономическая записка, физическая стр. 8.</small></div></details>
+<details class="econ-chapter"><summary>Бюджет 2027 года и условие резерва</summary><div class="econ-body"><p><b>36 млн ₽</b> - лимит на весь календарный год, включая эксплуатацию и подготовку содержания. Вторую волну утверждают отдельно. При готовом ядре её разовый бюджет составляют 3,2 млн ₽ на карточку дела и 2,6 млн ₽ на материалы. Полная разовая сумма двух волн равна 15,6 млн ₽. В неё уже входят 9,8 млн ₽, включённые в пилот.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Как учтена оценка пилота</th><th scope="col">Проверка лимита</th><th scope="col">Решение</th></tr></thead><tbody><tr><th scope="row">0,5 млн ₽ уже включены в годовую строку 20 млн ₽</th><td>36 − 15,6 − 20 = 0,4 млн ₽</td><td>Такой резерв показан в защите при полном использовании строки.</td></tr><tr><th scope="row">0,5 млн ₽ оплачиваются отдельно</th><td>36 − 15,6 − 0,5 = 19,9 млн ₽</td><td>Это максимум на эксплуатацию и поддержание. Если они обойдутся в 20 млн ₽, будет перерасход 0,1 млн ₽.</td></tr></tbody></table></div>
+<p>Перед одобрением второй волны нужны план по месяцам с июля по декабрь, фактическое потребление в пилоте, загрузка экспертов и объём материалов после удаления дублей. Тогда можно проверить, помещаются ли все работы в лимит и сколько денег действительно свободно. Отдельная версия сметы команды даёт 29,9 млн ₽ расходов и 6,1 млн ₽ остатка при своих допущениях об архиве и сроках. Это другой вариант календаря, его остаток нельзя переносить в смету защиты.</p><small>Задание, стр. 6, 8. Защита, стр. 4, 10-11. Исправленная записка, физическая стр. 8.</small></div></details>
+<details class="econ-chapter"><summary>Полная эксплуатация в 2028 году</summary><div class="econ-body"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Ежемесячная статья</th><th scope="col">Формула</th><th scope="col">За 12 месяцев</th></tr></thead><tbody><tr><th scope="row">Постоянная часть ядра</th><td>0,400 млн ₽ один раз на оба процесса</td><td>4,800 млн ₽</td></tr><tr><th scope="row">Обработка запросов</th><td>0,50 млн ₽ × (84 000 + 28 800) / 100 000 = 0,564 млн ₽</td><td>6,768 млн ₽</td></tr><tr><th scope="row">Эксперт контакт-центра</th><td>0,8 ставки × 0,36 млн ₽ = 0,288 млн ₽</td><td>3,456 млн ₽</td></tr><tr><th scope="row">Эксперт урегулирования</th><td>1,0 ставки × 0,48 млн ₽ = 0,480 млн ₽</td><td>5,760 млн ₽</td></tr><tr><th scope="row">Итого при полном потоке</th><td>0,400 + 0,564 + 0,288 + 0,480 = 1,732 млн ₽</td><td>20,784 млн ₽</td></tr></tbody></table></div>
+<p>Объём 112 800 обращений к знаниям в месяц предполагает подключение обоих процессов при исходном потоке. Эксперты поддерживают уже подготовленное содержание. Для оставшегося архива смету строят отдельно: уникальные документы по классам сложности × стоимость обработки каждого класса, плюс проверка, если она ещё не учтена в ставке. Для новых тем нужны данные о спросе, ответственный владелец и объём обновлений.</p>
+<p>Полная стоимость за два года складывается из фактической подготовки, эксплуатации в месяцы работы, оценки и дополнительных работ по архиву. Складывать лимит 2027 года с эксплуатацией 2028-го как окончательную смету преждевременно. В авторской записке 30,8 млн ₽ на 2028 год включают отдельную оценку архива 10 млн ₽. В основной защите подтверждён состав годовой эксплуатации, объём архива остаётся на оценку.</p><small>Задание, стр. 8. Защита, стр. 11-13.</small></div></details>
+<details class="econ-chapter"><summary>Как замерять деньги на сменах</summary><div class="econ-body"><ol>
+<li><b>Зафиксировать охват.</b> До старта выбрать тему, период и сопоставимые смены. Сравнить продукты, сложность обращений, стаж операторов, объём и сезонность. Записывать количество подходящих обращений и фактическое использование подсказки.</li>
+<li><b>Считать повторы от одинаковой базы.</b> Сопоставить долю повторов в пилоте и контроле. При разных объёмах пересчитать обе доли на поток пилота. Для урегулирования отдельно считать дозапросы от числа операций. Установить единое окно наблюдения и связать повтор с первым обращением.</li>
+<li><b>Проверить платежи.</b> Предотвращённые повторные звонки × 125 ₽ и дозапросы × 850 ₽ дают изменение внешних расходов. Для смен нужны табель и сумма реально снятых выплат. Предельная ставка из задания даёт верхнюю оценку.</li>
+<li><b>Исключить пересечение.</b> Если исчез повторный звонок, его минуты уже исчезли вместе с обращением. Отдельно записать высвобождённые минуты. В денежный итог включать внешний платёж и подтверждённое снижение оплаты труда, каждый расход один раз.</li>
+<li><b>Посчитать результат за один период.</b> Чистый эффект = уменьшение внешних платежей + уменьшение выплат за дополнительные смены − полные расходы решения за этот период. При ухудшении показателя сохранять отрицательный результат.</li></ol>
+<p><b>Учебный пример замера.</b> Допустим, на сопоставимых 10 000 звонков с поиском доля повторов в контроле равна 6%, в пилоте - 5%. Разница в один процентный пункт даёт 100 звонков × 125 ₽ = 12 500 ₽. Если табель дополнительно подтвердил сокращение 12 оплаченных часов по 900 ₽, это ещё 10 800 ₽. Итого 23 300 ₽ до вычета расходов за этот период. Значения примера иллюстрируют метод; фактический результат пилота ещё предстоит получить.</p><small>Задание, стр. 7, 13. Защита, стр. 9-10.</small></div></details>
+<div class="econ-sim"><h3>Сколько нужно сэкономить за год?</h3>
+<p>Модель полного потока двух служб в 2028 году. Задайте долю годовых внешних расходов и долю предельного фонда сверхурочных, которые действительно удалось снять. Доли уже учитывают охват и внедрение. Ползунки задают сценарий, а не прогноз.</p>
+<label for="repeat-share">Сокращение платежей за повторы <output id="repeat-pct" for="repeat-share">0%</output></label><input id="repeat-share" type="range" min="0" max="100" step="1" value="0">
+<label for="shift-share">Сокращение выплат за сверхурочные <output id="shift-pct" for="shift-share">0%</output></label><input id="shift-share" type="range" min="0" max="100" step="1" value="0">
+<div class="econ-outputs" aria-live="polite"><div><span>Снятые расходы за год</span><strong id="econ-gross">0 ₽</strong></div><div><span>После годовой эксплуатации</span><strong id="econ-net">−20 784 000 ₽</strong></div></div>
+<p>Формула в млн ₽ за год: 19,3104 × доля снятых внешних расходов + 53,304 × доля снятых сверхурочных − 20,784. При одинаковой доле по обеим статьям граница составляет 20,784 / 72,6144 ≈ 28,62%. Если убрать даже все внешние повторы, до покрытия одной эксплуатации останется 1,4736 млн ₽ в год.</p>
+<p>Нулевой результат покрывает только текущую работу. Возврат первоначальных вложений требует накопленного положительного потока после эксплуатации. Для расчёта срока нужны календарь запуска, разовые платежи и фактические результаты по месяцам.</p></div><details class="econ-chapter"><summary>Качество, окупаемость и решение до 1 июля</summary><div class="econ-body"><p>В исходной проверке прежнего прототипа из 60 вопросов были 44 верных ответа, 9 пропусков и 7 ошибок. Пропущенный вопрос и неверный совет имеют разные последствия. Для денежной оценки качества нужно установить частоту каждого типа ошибки на рабочем потоке, подтверждённый ущерб на случай и долю предотвращённых потерь. Уже посчитанные повторы и труд исключаются.</p>
+<p>В старом сценарии команды цена предотвращённого сбоя 300 ₽ давала оценку эффекта 52,5 млн ₽ в год и заявленный NPV +35,2 млн ₽. После исправления базы дозапросов эти показатели требуют нового расчёта. Для него нужны согласованные годовые или месячные денежные потоки, ставка дисконтирования для того же периода, дата начала и горизонт. NPV = сумма чистых потоков CFₜ / (1 + r)ᵗ, включая начальные вложения при t = 0. Срок окупаемости - первый период, когда накопленный поток покрывает затраты.</p>
+<p>Команда предлагает проверить не менее 90% верных ответов на 200 вопросах, сокращение времени до ответа минимум на 30% против контроля и не менее четырёх запросов в день на оператора. Каждое содержательное решение должно иметь ссылку и редакцию. Цель по утечкам и ошибочным выплатам из-за неверной версии - ноль.</p>
+<p><b>Что получает руководство.</b> Отчёт по сопоставимым сменам, изменению платежей, качеству ответов и полной стоимости пилота. При достаточных результатах и согласованной смете можно одобрить вторую волну. При малой выборке - продлить проверку. При проблемах с доступом, качеством или экономикой - изменить порядок работ и повторить замер.</p>
+<small>Задание, стр. 6, 9, 13. Защита, стр. 9-13. Исправленная экономическая записка команды, два вводных листа проверки.</small></div></details>
+</div></section>
+<section id="roadmap"><div class="container"><div class="section-header"><h2>От первого звонка до решения о второй волне</h2></div>
+<div class="quick-scale"><ol>
+<li><b>Январь - март 2027.</b> Подготовить правила и рабочее место оператора. До апреля требуется 11 из 12 доступных человеко-месяцев.</li>
+<li><b>Апрель - июнь.</b> Проверить подсказки на звонках после ДТП по «Авто Плюс». Контрольная группа продолжает искать ответы в действующей базе.</li>
+<li><b>До 1 июля.</b> Руководство решает, расширить пилот, продлить проверку или изменить план. Команда предлагает три порога: от 90% верных ответов на 200 вопросах, сокращение времени до ответа минимум на 30% относительно контроля и от четырёх запросов в день на оператора.</li>
+<li><b>Июль - декабрь.</b> При одобрении подключить карточку дела и отдельно замерить дозапросы документов в урегулировании.</li>
+</ol></div></div></section>
+<section id="constraints">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Ограничения ТЗ и соответствие решению</h2>
+      <p>Все условия кейса соблюдены в архитектуре и реализации.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ограничение ТЗ</th><th>Значение</th><th>Как соблюдено в решении</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Бюджет 2027</td><td>не более 36 млн RUB</td><td>Резерв 0,4 млн ₽ при условиях сметы выше</td>
+          </tr>
+          <tr>
+            <td>Техническая команда</td><td>не более 4 специалистов</td><td>До июля доступно 24 чел.-мес., по плану остаётся до 6</td>
+          </tr>
+          <tr>
+            <td>Эксперты пилота</td><td>по 1 на департамент, ≤ 0.5 FTE</td><td>CC: 0.5 FTE, CL: 0.5 FTE (после подключения)</td>
+          </tr>
+          <tr>
+            <td>Старт пилота</td><td>не позднее апреля 2027</td><td>Апрель–июнь 2027, 12 недель</td>
+          </tr>
+          <tr>
+            <td>Решение о расширении</td><td>до 1 июля 2027</td><td>Контрольная точка: качество, процесс, экономика</td>
+          </tr>
+          <tr>
+            <td>ИИ и выплаты</td><td>не принимает решение о выплате</td><td>Агент формулирует только реплику/уточнение/передачу</td>
+          </tr>
+          <tr>
+            <td>ИИ и договор</td><td>не меняет условия договора</td><td>Явно запрещено в правилах агента</td>
+          </tr>
+          <tr>
+            <td>Доступ по ролям</td><td>cc / cl / control / cl_manager</td><td>ACL-фильтр до 
+<script>
+// Настройка API URL (можно изменить через локальное хранилище)
+let apiBaseUrl = localStorage.getItem('apiBaseUrl') || '';
+
+function getApiBase() {
+    return apiBaseUrl;
+}
+
+function setApiBase(url) {
+    apiBaseUrl = url;
+    localStorage.setItem('apiBaseUrl', url);
+}
+
+// Панель настройки API (добавляем в заголовок)
+function addApiConfig() {
+    const header = document.querySelector('.bar');
+    if (header && !document.getElementById('api-config')) {
+        const configDiv = document.createElement('div');
+        configDiv.id = 'api-config';
+        configDiv.style.cssText = 'margin-left: 24px; display: flex; align-items: center; gap: 8px; font-size: 12px;';
+        configDiv.innerHTML = '<label>API: <input type="text" id="api-url-input" placeholder="http://localhost:8001" style="padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--white);"></label> <button id="save-api-btn" style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--white); cursor: pointer;">Сохранить</button>';
+        header.appendChild(configDiv);
+        
+        const urlInput = document.getElementById('api-url-input');
+        const saveBtn = document.getElementById('save-api-btn');
+        const savedUrl = localStorage.getItem('apiBaseUrl');
+        if (savedUrl) {
+            urlInput.value = savedUrl;
+        }
+        
+        saveBtn.addEventListener('click', () => {
+            setApiBase(urlInput.value);
+            // Перезагружаем страницу чтобы применить
+            location.reload();
+        });
+    }
+}
+
+// Инициализация конфига API
+document.addEventListener('DOMContentLoaded', addApiConfig);
+
+async function askQuestion(formData) {
+    const baseUrl = getApiBase();
+    const url = baseUrl + '/ask';
+    
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+    });
+    
+    if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+    }
+    
+    return await response.json();
+}
+
+async function fetchEconomy() {
+    const baseUrl = getApiBase();
+    const url = baseUrl + '/economy';
+    
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+    }
+    
+    return await response.json();
+}
+
+// Обработчик формы вопроса
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('ask-form');
+    if (!form) return;
+    
+    const resultDiv = document.getElementById('ask-result');
+    const resultTitle = document.getElementById('ask-result-title');
+    const answerDiv = document.getElementById('ask-answer');
+    const citationsDiv = document.getElementById('ask-citations');
+    const jsonDiv = document.getElementById('ask-json');
+    const btn = document.getElementById('ask-btn');
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Запрос к слою знаний...';
+        resultDiv.style.display = 'none';
+        
+        try {
+            const formData = {
+                question: document.getElementById('ask-question').value,
+                role: document.getElementById('ask-role').value,
+                event_date: document.getElementById('ask-event-date').value || null,
+                product: document.getElementById('ask-product').value || null,
+                event_type: document.getElementById('ask-event-type').value || null,
+                case_stage: document.getElementById('ask-case-stage').value || null,
+            };
+            
+            const data = await askQuestion(formData);
+            
+            resultTitle.textContent = data.outcome_title || 'Ответ';
+            answerDiv.textContent = data.employee_text || 'Ответ не получен';
+            
+            // Цитирования
+            if (data.citations && data.citations.length > 0) {
+                citationsDiv.innerHTML = '<strong>Источники:</strong> ' + data.citations.join(', ');
+            } else {
+                citationsDiv.textContent = 'Источники не найдены';
+            }
+            
+            // Полный JSON
+            jsonDiv.textContent = JSON.stringify(data, null, 2);
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        } catch (err) {
+            answerDiv.textContent = 'Ошибка: ' + err.message;
+            resultDiv.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Спросить Знатока';
+        }
+    });
+    
+    // Загружаем экономические данные
+    (async () => {
+        try {
+            const econData = await fetchEconomy();
+            const econGross = document.getElementById('econ-gross');
+            const econNet = document.getElementById('econ-net');
+            if (econGross && econData) {
+                econGross.textContent = formatRUB(econData.model_savings || 0);
+            }
+            if (econNet && econData) {
+                econNet.textContent = formatRUB(econData.model_effect || 0);
+            }
+        } catch (e) {
+            console.log('Не удалось загрузить экономику:', e);
+        }
+    })();
+});
+
+function formatRUB(num) {
+    return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 }).format(num);
+}
+</script>
+
+контекста ИИ; УР-57 скрыта для CC</td>
+          </tr>
+          <tr>
+            <td>Замена систем</td><td>запрещена в 2027</td><td>Используются существующие интерфейсы (РМО, карточка дела)</td>
+          </tr>
+          <tr>
+            <td>Интеграция</td><td>РМО оператора или карточка дела</td><td>Адаптеры для обеих точек подключения</td>
+          </tr>
+          <tr>
+            <td>Выпуск каталога</td><td>раз в сутки в 00:00 МСК</td><td>Ночная публикация, откат к последнему пригодному выпуску</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="brand-footer">Слой знаний «Модерн»</span>
+    <p>Учебный кейс AI for Business Cup ’26 × «Ренессанс страхование». «Модерн» и показатели вымышлены; данные не являются официальной позицией партнёра.</p>
+    <p><a href="http://127.0.0.1:8001/docs">API документация</a></p>
+  </div>
+</footer>
+
+<script>
+  // Реveal-анимация при прокрутке
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  const offices = [...document.querySelectorAll('[data-office]')];
+  for (const button of offices) {
+    button.addEventListener('click', () => {
+      for (const item of offices) {
+        const active = item === button;
+        const frame = document.getElementById('office-' + item.dataset.office);
+        item.setAttribute('aria-pressed', String(active));
+        if (active && frame.dataset.src) {
+          frame.src = frame.dataset.src;
+          delete frame.dataset.src;
+        }
+        frame.hidden = !active;
+      }
+      document.getElementById('office-link').href = '/' + button.dataset.office + '/';
+    });
+  }
+</script>
+<script src="architecture.js"></script>
+<script src="assets/economy.js"></script>
+</body>
+</html>
