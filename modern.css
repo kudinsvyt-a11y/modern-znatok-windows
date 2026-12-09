@@ -268,32 +268,6 @@ section { scroll-margin-top: 65px; }
   max-height: 200px;
   overflow-y: auto;
 }
-.api-config {
-  margin-left: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.api-config input {
-  background: #1a1a2e;
-  border: 1px solid var(--line);
-  color: var(--white);
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-.api-config button {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  color: var(--white);
-  padding: 4px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.api-config button:hover {
-  border-color: var(--orange);
-}
 .system-info {
   color: #a5b4fc;
   font-size: 13px;
@@ -332,7 +306,6 @@ section { scroll-margin-top: 65px; }
 .answer-context { font-size: 14px; line-height: 1.45; }
 .answer-context dt { margin-top: 10px; color: #503d5d; font-weight: 700; }
 .answer-context dd { margin: 1px 0 0; }
-#api-settings { scroll-margin-top: 85px; }
 @media (max-width: 700px) {
   .route-grid, .corpus-snapshot dl { grid-template-columns: 1fr; }
   .corpus-snapshot dl div { padding-bottom: 10px; border-bottom: 1px solid var(--line); }

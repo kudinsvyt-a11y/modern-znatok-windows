@@ -646,7 +646,7 @@
         </ul>
       </details>
       <details><summary>Что запускается на сервере и что открыто на сайте</summary>
-        <p>Браузер отправляет вопрос из формы в API Знатока. Адрес задаётся в разделе <a href="#api-settings">«Подключение к серверу»</a>.</p>
+        <p>При подключённом сервере браузер отправляет вопрос из <a href="#ask-form">формы Знатока</a> и показывает полученный ответ.</p>
         <p>На стенде Знаток работает на порту 8001, сервис знаний - на 8000. PostgreSQL хранит документы и фрагменты. FAISS хранит поисковый индекс, Redis может кешировать результат выбора регламента. Локальная Ollama формулирует текст, когда доступна.</p>
         <p>В текущем API роль задаётся в запросе. Для корпоративного пилота запланированы вход через учётную запись сотрудника, постоянный журнал, управляемые выпуски правил и их отзыв.</p>
       </details>
@@ -767,13 +767,8 @@
           <div id="ask-result" class="office-answer" hidden><h4 id="ask-result-title"></h4><p id="ask-answer"></p><div id="ask-citations"></div><dl id="ask-context" class="answer-context"></dl>
             <details id="ask-details"><summary>Детали ответа</summary><pre id="ask-json"></pre></details>
           </div>
-          <details class="office-settings" id="api-settings"><summary>Подключение к серверу</summary>
-            <label for="api-url-input">Адрес API Знатока</label><div><input type="url" id="api-url-input" form="api-config" placeholder="https://…"><button type="submit" form="api-config">Сохранить</button></div>
-            <small id="api-status" role="status"></small>
-          </details>
         </div>
       </form>
-      <form id="api-config"></form>
     </div>
   </div>
 </div></section>
@@ -871,7 +866,6 @@
   <div class="container">
     <span class="brand-footer">Слой знаний «Модерн»</span>
     <p>Учебный кейс AI for Business Cup ’26 × «Ренессанс страхование». Компания «Модерн» и исходные операционные показатели взяты из учебного задания. Для проверки поиска команда также собрала публичные документы страховщиков.</p>
-    <p><a href="#api-settings">Подключение к API Знатока</a></p>
   </div>
 </footer>
 
@@ -888,7 +882,7 @@
   reveals.forEach(el => observer.observe(el));
 
 </script>
-<script src="office.js"></script>
+<script src="office.js?v=2"></script>
 <script src="architecture.js"></script>
 <script src="assets/economy.js"></script>
 </body>

@@ -35,10 +35,6 @@
 .office-shell #ask-citations { font-size: 14px; color: #41324c; }
 .office-answer details { margin-top: 12px; }
 .office-answer pre { white-space: pre-wrap; font-size: 12px; }
-.office-settings { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; }
-.office-settings div { display: flex; gap: 8px; align-items: baseline; }
-.office-settings button { border: 1px solid var(--rule); border-radius: 7px; padding: 9px; background: #f5f3f8; color: var(--ink); }
-.office-settings small { display: block; margin-top: 6px; }
 #office-znatok { scroll-margin-top: 80px; }
 @media (max-width: 700px) {
   .office-grid { grid-template-columns: 1fr; }

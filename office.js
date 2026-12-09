@@ -26,24 +26,11 @@ async function askQuestion(formData) {
   const form = byId('ask-form');
   const result = byId('ask-result');
   const status = byId('ask-status');
-  const settings = byId('api-settings');
-  const urlField = byId('api-url-input');
   const stageCodes = new Map([
     ['рассмотрение', 'review'],
     ['проверка документов', 'document-review'],
   ]);
   let requestVersion = 0;
-
-  function openApiSettings() {
-    settings.open = true;
-  }
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#api-settings') openApiSettings();
-  });
-  document.querySelectorAll('a[href="#api-settings"]').forEach(link => {
-    link.addEventListener('click', openApiSettings);
-  });
-  if (location.hash === '#api-settings') openApiSettings();
 
   function clearAnswer() {
     requestVersion++;
@@ -53,27 +40,6 @@ async function askQuestion(formData) {
     byId('ask-details').open = false;
   }
   const needsServer = () => !getApiBase() && location.hostname.endsWith('.github.io');
-  urlField.value = getApiBase();
-  if (needsServer()) {
-    status.textContent = 'Для отправки вопроса подключите API Знатока.';
-    settings.open = true;
-  }
-  byId('api-config').addEventListener('submit', event => {
-    event.preventDefault();
-    const value = urlField.value.trim().replace(/\/+$/, '');
-    if (value) {
-      let url;
-      try { url = new URL(value); } catch {}
-      if (!url || !['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
-        byId('api-status').textContent = 'Укажите HTTP(S)-адрес сервера без параметров и данных входа.';
-        return;
-      }
-    }
-    localStorage.setItem('apiBaseUrl', value);
-    urlField.value = getApiBase();
-    clearAnswer();
-    byId('api-status').textContent = value ? 'Адрес сохранён в этом браузере.' : 'Адрес сброшен.';
-  });
 
   form.addEventListener('input', event => {
     if (event.target.form === form) clearAnswer();
@@ -88,9 +54,7 @@ async function askQuestion(formData) {
       return;
     }
     if (needsServer()) {
-      status.textContent = 'Подключите сервер Знатока, чтобы получить ответ.';
-      settings.open = true;
-      urlField.focus();
+      status.textContent = 'Сервер Знатока пока не подключён.';
       return;
     }
     const version = requestVersion;
@@ -134,7 +98,6 @@ async function askQuestion(formData) {
     } catch (error) {
       if (version !== requestVersion) return;
       status.textContent = 'Не удалось получить ответ от сервера. Проверьте подключение и повторите запрос. ' + error.message;
-      settings.open = true;
     } finally {
       if (version === requestVersion) byId('ask-btn').disabled = false;
     }
