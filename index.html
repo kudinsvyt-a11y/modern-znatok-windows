@@ -503,6 +503,7 @@
 </style>
 <link rel="stylesheet" href="assets/modern-brand.css">
 <link rel="stylesheet" href="modern.css">
+<link rel="stylesheet" href="office.css">
 <link rel="icon" href="assets/logos/modern-favicon.svg">
 </head>
 <body>
@@ -527,7 +528,7 @@
         <div class="kicker">AI for Business Cup ’26 · Ренессанс страхование</div>
         <h1>Слой <span class="accent">знаний</span></h1>
         <p>Один каталог правил для двух служб. Оператор находит ответ во время звонка, а специалист по убыткам проверяет документы по правилам на дату ДТП.</p>
-        <a class="modern-button modern--launch" href="#agent">Попробовать помощника ↗</a>
+        <a class="modern-button modern--launch" href="#ask-form">Попробовать помощника ↗</a>
       </div>
       <img class="archive-art" src="assets/archive.jpg" alt="Иллюстрация цифрового архива из презентации «Модерн»">
     </div>
@@ -729,65 +730,61 @@
   </div>
 </section>
 
-<!-- Шесть вопросов -->
 <section id="agent"><div class="container">
-  <div class="section-header"><h2>Знаток на рабочем месте</h2><p>Выберите звонок или дело. В карточке можно уточнить данные, спросить «Знатока» об основании ответа и выполнить следующий шаг.</p></div>
-  <div class="desk-tools"><div role="group" aria-label="Рабочее место"><button type="button" data-office="workplace" aria-pressed="true">Контакт-центр</button><button type="button" data-office="claims" aria-pressed="false">Урегулирование убытков</button></div><a id="office-link" href="http://localhost:8001/" target="_blank" rel="noopener">На весь экран ↗</a></div>
-  <iframe class="office-frame" id="office-workplace" src="about:blank" title="Учебные звонки контакт-центра" hidden></iframe>
-  <iframe class="office-frame" id="office-claims" src="about:blank" title="Дела урегулирования убытков" hidden></iframe>
-  <div class="office-help"><h3>Как это работает</h3><ol>
-    <li><b>Откройте обращение.</b> В каждой очереди три ситуации. Роль, продукт и дата события берутся из выбранной карточки.</li>
-    <li><b>Проверьте подсказку.</b> «Знаток» показывает применимое правило или объясняет, чего не хватает. После уточнения данных ответ пересчитывается.</li>
-    <li><b>Зафиксируйте решение.</b> Регистрацию, предварительный приём или передачу подтверждает сотрудник. Результат появляется в журнале своей смены.</li>
-  </ol></div>
-</div>
-  <div class="agent-chat" style="margin-top: 32px;">
-    <div class="section-header"><h3>Прямой вопрос к Знатоку</h3><p>Задайте вопрос по страхованию или урегулированию, и агент подберет применимое правило из слоя знаний.</p></div>
-    <form id="ask-form" class="ask-form">
-      <div class="form-row">
-        <label>Ваш вопрос</label>
-        <input type="text" id="ask-question" placeholder="Например: можно ли применить УР-31 ред. 4 для ДТП 29 сентября?" required />
-      </div>
-      <div class="form-row">
-        <label>Роль</label>
-        <select id="ask-role">
-          <option value="cc">Контакт-центр</option>
-          <option value="cl">Урегулирование</option>
-          <option value="control">Контроль убытков</option>
-          <option value="cl_manager">Руководитель урегулирования</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label>Продукт</label>
-        <select id="ask-product">
-          <option value="">Не указан</option>
-          <option value="Авто Плюс">Авто Плюс</option>
-          <option value="Авто Стандарт">Авто Стандарт</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label>Дата события</label>
-        <input type="date" id="ask-event-date" />
-      </div>
-      <div class="form-row">
-        <label>Вид события</label>
-        <input type="text" id="ask-event-type" placeholder="Например: ДТП с двумя автомобилями" />
-      </div>
-      <div class="form-row">
-        <label>Этап дела</label>
-        <input type="text" id="ask-case-stage" placeholder="Например: регистрация" />
-      </div>
-      <button type="submit" class="modern-button" id="ask-btn">Спросить Знатока</button>
-    </form>
-    <div id="ask-result" class="agent-response" style="margin-top: 16px; display: none;">
-      <h4 id="ask-result-title"></h4>
-      <p id="ask-answer"></p>
-      <div id="ask-citations"></div>
-      <details id="ask-details"><summary>Детали ответа</summary><pre id="ask-json"></pre></details>
+  <div class="section-header"><h2>Знаток на рабочем месте</h2></div>
+  <div class="office-shell">
+    <nav class="office-bar" aria-label="Рабочие места">
+      <button type="button" data-office="workplace" aria-controls="office-workplace" aria-pressed="true">Контакт-центр</button>
+      <button type="button" data-office="znatok" aria-controls="office-znatok" aria-pressed="false">Знаток</button>
+    </nav>
+    <div id="office-workplace" class="office-grid" aria-label="Контакт-центр">
+      <aside class="office-side">
+        <p class="office-caption">Учебная смена · Автострахование</p><h3>Очередь звонков</h3>
+        <div id="call-queue" class="call-queue" aria-label="Учебные обращения"></div>
+        <p id="call-load" role="status">Загрузка обращений…</p>
+      </aside>
+      <article class="office-main" id="call-detail" hidden>
+        <div class="call-banner"><svg viewBox="0 0 320 158" class="signal" aria-hidden="true">
+            <defs><pattern id="signal-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="currentColor"/></pattern></defs>
+            <rect x="20" width="300" height="158" fill="url(#signal-grid)" opacity=".29"/>
+            <g id="waves" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></g>
+          </svg><div><span id="call-status"></span><h3 id="call-title"></h3><small id="call-ref"></small></div></div>
+        <div class="call-body">
+          <dl class="call-facts"><div><dt>Продукт</dt><dd id="call-product"></dd></div><div><dt>Дата ДТП</dt><dd id="call-date"></dd></div><div><dt>Материалы</dt><dd id="call-materials"></dd></div></dl>
+          <h4>Вопрос клиента</h4><blockquote id="call-question"></blockquote>
+          <button type="button" id="call-to-agent" class="office-primary">Открыть вопрос в Знатоке <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+    </div>
+    <div id="office-znatok" hidden>
+      <form id="ask-form" class="office-grid">
+        <aside class="office-side">
+          <p class="office-caption">Карточка обращения</p><h3>Контекст</h3>
+          <label>Роль<select id="ask-role"><option value="cc">Контакт-центр</option><option value="cl">Урегулирование</option><option value="control">Контроль убытков</option><option value="cl_manager">Руководитель урегулирования</option></select></label>
+          <label>Продукт<select id="ask-product"><option value="">Не указан</option><option>Авто Плюс</option><option>Авто Стандарт</option></select></label>
+          <label>Дата события<input type="date" id="ask-event-date"></label>
+          <label>Вид события<input id="ask-event-type" placeholder="Например, ДТП"></label>
+          <label>Этап дела<input id="ask-case-stage" placeholder="Например, регистрация"></label>
+        </aside>
+        <div class="office-main agent-body">
+          <div class="agent-heading"><img src="assets/logos/modern-favicon.svg" width="44" height="44" alt=""><div><p class="office-caption">Слой знаний</p><h3>Знаток</h3></div></div>
+          <label for="ask-question">Вопрос сотрудника</label>
+          <textarea id="ask-question" rows="3" placeholder="Какую редакцию применить к этому ДТП?" required></textarea>
+          <button type="submit" class="office-primary" id="ask-btn">Спросить Знатока <span aria-hidden="true">↗</span></button>
+          <p id="ask-status" role="status"></p>
+          <div id="ask-result" class="office-answer" hidden><h4 id="ask-result-title"></h4><p id="ask-answer"></p><div id="ask-citations"></div>
+            <details id="ask-details"><summary>Детали ответа</summary><pre id="ask-json"></pre></details>
+          </div>
+          <details class="office-settings" id="api-settings"><summary>Подключение к серверу</summary>
+            <label for="api-url-input">Адрес API Знатока</label><div><input type="url" id="api-url-input" form="api-config" placeholder="https://…"><button type="submit" form="api-config">Сохранить</button></div>
+            <small id="api-status" role="status"></small>
+          </details>
+        </div>
+      </form>
+      <form id="api-config"></form>
     </div>
   </div>
-
-</section>
+</div></section>
 
 <section id="economy"><div class="container">
 <div class="section-header"><h2>Экономика пилота</h2><p>До конца июня команда просит 11,7 млн ₽ на проверку в контакт-центре. До 1 июля руководство решает, оправдывают ли результаты следующие 5,8 млн ₽ на подключение урегулирования.</p></div>
@@ -860,155 +857,7 @@
             <td>ИИ и договор</td><td>не меняет условия договора</td><td>Явно запрещено в правилах агента</td>
           </tr>
           <tr>
-            <td>Доступ по ролям</td><td>cc / cl / control / cl_manager</td><td>ACL-фильтр до 
-<script>
-// Настройка API URL (можно изменить через локальное хранилище)
-let apiBaseUrl = localStorage.getItem('apiBaseUrl') || '';
-
-function getApiBase() {
-    return apiBaseUrl;
-}
-
-function setApiBase(url) {
-    apiBaseUrl = url;
-    localStorage.setItem('apiBaseUrl', url);
-}
-
-// Панель настройки API (добавляем в заголовок)
-function addApiConfig() {
-    const header = document.querySelector('.bar');
-    if (header && !document.getElementById('api-config')) {
-        const configDiv = document.createElement('div');
-        configDiv.id = 'api-config';
-        configDiv.style.cssText = 'margin-left: 24px; display: flex; align-items: center; gap: 8px; font-size: 12px;';
-        configDiv.innerHTML = '<label>API: <input type="text" id="api-url-input" placeholder="http://localhost:8001" style="padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--white);"></label> <button id="save-api-btn" style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--white); cursor: pointer;">Сохранить</button>';
-        header.appendChild(configDiv);
-        
-        const urlInput = document.getElementById('api-url-input');
-        const saveBtn = document.getElementById('save-api-btn');
-        const savedUrl = localStorage.getItem('apiBaseUrl');
-        if (savedUrl) {
-            urlInput.value = savedUrl;
-        }
-        
-        saveBtn.addEventListener('click', () => {
-            setApiBase(urlInput.value);
-            // Перезагружаем страницу чтобы применить
-            location.reload();
-        });
-    }
-}
-
-// Инициализация конфига API
-document.addEventListener('DOMContentLoaded', addApiConfig);
-
-async function askQuestion(formData) {
-    const baseUrl = getApiBase();
-    const url = baseUrl + '/ask';
-    
-    const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-    });
-    
-    if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-    }
-    
-    return await response.json();
-}
-
-async function fetchEconomy() {
-    const baseUrl = getApiBase();
-    const url = baseUrl + '/economy';
-    
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-    }
-    
-    return await response.json();
-}
-
-// Обработчик формы вопроса
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('ask-form');
-    if (!form) return;
-    
-    const resultDiv = document.getElementById('ask-result');
-    const resultTitle = document.getElementById('ask-result-title');
-    const answerDiv = document.getElementById('ask-answer');
-    const citationsDiv = document.getElementById('ask-citations');
-    const jsonDiv = document.getElementById('ask-json');
-    const btn = document.getElementById('ask-btn');
-    
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        btn.disabled = true;
-        btn.textContent = 'Запрос к слою знаний...';
-        resultDiv.style.display = 'none';
-        
-        try {
-            const formData = {
-                question: document.getElementById('ask-question').value,
-                role: document.getElementById('ask-role').value,
-                event_date: document.getElementById('ask-event-date').value || null,
-                product: document.getElementById('ask-product').value || null,
-                event_type: document.getElementById('ask-event-type').value || null,
-                case_stage: document.getElementById('ask-case-stage').value || null,
-            };
-            
-            const data = await askQuestion(formData);
-            
-            resultTitle.textContent = data.outcome_title || 'Ответ';
-            answerDiv.textContent = data.employee_text || 'Ответ не получен';
-            
-            // Цитирования
-            if (data.citations && data.citations.length > 0) {
-                citationsDiv.innerHTML = '<strong>Источники:</strong> ' + data.citations.join(', ');
-            } else {
-                citationsDiv.textContent = 'Источники не найдены';
-            }
-            
-            // Полный JSON
-            jsonDiv.textContent = JSON.stringify(data, null, 2);
-            
-            resultDiv.style.display = 'block';
-            resultDiv.scrollIntoView({ behavior: 'smooth' });
-        } catch (err) {
-            answerDiv.textContent = 'Ошибка: ' + err.message;
-            resultDiv.style.display = 'block';
-        } finally {
-            btn.disabled = false;
-            btn.textContent = 'Спросить Знатока';
-        }
-    });
-    
-    // Загружаем экономические данные
-    (async () => {
-        try {
-            const econData = await fetchEconomy();
-            const econGross = document.getElementById('econ-gross');
-            const econNet = document.getElementById('econ-net');
-            if (econGross && econData) {
-                econGross.textContent = formatRUB(econData.model_savings || 0);
-            }
-            if (econNet && econData) {
-                econNet.textContent = formatRUB(econData.model_effect || 0);
-            }
-        } catch (e) {
-            console.log('Не удалось загрузить экономику:', e);
-        }
-    })();
-});
-
-function formatRUB(num) {
-    return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 }).format(num);
-}
-</script>
-
-контекста ИИ; УР-57 скрыта для CC</td>
+            <td>Доступ по ролям</td><td>cc / cl / control / cl_manager</td><td>ACL-фильтр до контекста ИИ; УР-57 скрыта для CC</td>
           </tr>
           <tr>
             <td>Замена систем</td><td>запрещена в 2027</td><td>Используются существующие интерфейсы (РМО, карточка дела)</td>
@@ -1045,23 +894,8 @@ function formatRUB(num) {
   }, { threshold: 0.15 });
   reveals.forEach(el => observer.observe(el));
 
-  const offices = [...document.querySelectorAll('[data-office]')];
-  for (const button of offices) {
-    button.addEventListener('click', () => {
-      for (const item of offices) {
-        const active = item === button;
-        const frame = document.getElementById('office-' + item.dataset.office);
-        item.setAttribute('aria-pressed', String(active));
-        if (active && frame.dataset.src) {
-          frame.src = frame.dataset.src;
-          delete frame.dataset.src;
-        }
-        frame.hidden = !active;
-      }
-      document.getElementById('office-link').href = '/' + button.dataset.office + '/';
-    });
-  }
 </script>
+<script src="office.js"></script>
 <script src="architecture.js"></script>
 <script src="assets/economy.js"></script>
 </body>
